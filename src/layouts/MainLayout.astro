@@ -39,7 +39,8 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
     <meta name="twitter:image" content="https://evelynr.dev/og.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Space Mono: same foundry as Space Grotesk, used for the small labels -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script is:inline>
       // is:inline stops Astro from bundling/deferring this script, so it runs
       // before first paint and the page never flashes the wrong theme.

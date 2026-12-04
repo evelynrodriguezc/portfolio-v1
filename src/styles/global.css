@@ -19,8 +19,8 @@
   --border-strong: #484A50;
   color-scheme: dark; /* native form controls and scrollbars follow the theme */
 
-  /* system monospace stack: crisper than Courier New next to Space Grotesk, no extra download */
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  /* Space Mono pairs with Space Grotesk (same foundry); system mono stack while it loads */
+  --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Fluid type scale */
   --step--3: 0.67rem;
