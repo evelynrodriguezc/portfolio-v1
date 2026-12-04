@@ -17,6 +17,10 @@
   --border:        #2A2A2C;
   --border-light:  #1F1F21;
   --border-strong: #484A50;
+  color-scheme: dark; /* native form controls and scrollbars follow the theme */
+
+  /* system monospace stack: crisper than Courier New next to Space Grotesk, no extra download */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Fluid type scale */
   --step--3: 0.67rem;
@@ -45,13 +49,14 @@
   --bg:            #F1F1F0;
   --surface:       #F8F8F8;
   --text:          #1B1B1D;
-  --text-muted:    #6C6E73;
+  --text-muted:    #65676C; /* 4.9:1 on --bg: margin above AA for the small mono labels */
   --brand:         #4A62C4;
   --brand-dark:    #3D53B0;
   --accent:        #4A62C4;
   --border:        #DBDBDA;
   --border-light:  #E7E7E6;
   --border-strong: #B4B4B3;
+  color-scheme: light;
 }
 
 /* ---- Base ---- */
@@ -222,8 +227,24 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  color: var(--accent);
+/* one focus ring for every control: keyboard users see where they are, mouse users never see it */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* pills sit on the accent itself, so their ring switches to the text color */
+.hero-cta-primary:focus-visible,
+.hero-cta-ghost:focus-visible,
+.case-cta:focus-visible,
+.cv-modal-btn:focus-visible {
+  outline-color: var(--text);
+  outline-offset: 4px;
+}
+
+.showcase-media:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ---- Sections ---- */
@@ -263,13 +284,15 @@ section {
   color: var(--text);
 }
 
+/* an h2 for the document outline, styled as the small mono label it always was */
 .section-name {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-  opacity: 0.8;
+  margin: 0;
 }
 
 /* ---- Interstitial ---- */
@@ -325,7 +348,7 @@ section {
 /* ---- Hero ---- */
 #hero {
   position: relative;
-  padding-bottom: 1.75rem;
+  padding-bottom: var(--space-l);
   margin-bottom: var(--space-xl);
   border-bottom: 1px solid var(--border);
 }
@@ -350,15 +373,16 @@ section {
 .hero-top-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 
 .hero-top-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px; /* padded hit area around a 17px glyph: still tappable at this size */
+  width: 40px;
+  height: 40px; /* 40px tap target; negative margin keeps the visual spacing of the old 28px box */
+  margin: -6px;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
@@ -379,7 +403,7 @@ section {
 }
 
 .hero-name {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -390,7 +414,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -416,7 +440,7 @@ section {
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  margin-bottom: 2.5rem; /* line breaks are explicit <br>s now, no width cap needed */
+  margin-bottom: var(--space-l); /* line breaks are explicit <br>s now, no width cap needed */
 }
 
 /* full/short pairs: desktop and mobile get different copy, CSS swaps which one renders */
@@ -449,23 +473,6 @@ section {
   }
 }
 
-/* same terminal cursor trailing the "how i work" paragraph */
-.about-text::after {
-  content: '';
-  display: inline-block;
-  width: 0.5ch;
-  height: 0.13em;
-  margin-left: 0.16em;
-  background: var(--accent);
-  animation: cursor-blink 1.2s steps(1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-text::after {
-    animation: none;
-  }
-}
-
 .accent-word {
   color: var(--accent);
 }
@@ -474,7 +481,7 @@ section {
   font-size: var(--step-1);
   line-height: 1.65;
   color: var(--text-muted);
-  margin-bottom: 2.5rem;
+  margin-bottom: var(--space-l);
   max-width: 52ch;
 }
 
@@ -483,6 +490,10 @@ section {
   align-items: center;
   flex-wrap: wrap;
   gap: 20px; /* tight enough that button + availability share one row in the grid column */
+  /* .reveal clips overflow, which would cut the focus ring off the pills; this gives
+     the ring 6px of room without moving the buttons */
+  padding: 6px;
+  margin: -6px;
 }
 
 .hero-availability {
@@ -508,7 +519,7 @@ section {
 }
 
 .hero-cta-primary:hover {
-  background: var(--text);
+  background: var(--brand-dark); /* same hover as the CV button: one pill behavior across the site */
   color: var(--bg);
   transform: translateY(-2px); /* slight lift = tactile press-me feel */
 }
@@ -546,7 +557,7 @@ section {
 }
 
 .hero-availability-row {
-  margin-top: 1.1rem;
+  margin-top: var(--space-s);
 }
 
 /* avatar waves toward the CTA, so hovering her lights up "Get in touch" the same
@@ -561,7 +572,7 @@ section {
   display: flex;
   gap: 40px;
   flex-wrap: wrap;
-  margin-top: 2.25rem; /* same air above and below the CTA row: even vertical rhythm */
+  margin-top: var(--space-l); /* same air above and below the CTA row: even vertical rhythm */
 }
 
 .proof-item {
@@ -582,7 +593,7 @@ section {
 }
 
 .proof-label {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -785,7 +796,7 @@ section {
 }
 
 .eyebrow {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -812,7 +823,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -825,6 +836,16 @@ section {
 .case-back:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* one back control per viewport: desktop keeps the corner button (mirrors the theme
+   toggle), mobile keeps the in-flow link, so the two never sit 40px apart */
+@media (min-width: 681px) {
+  .case-back { display: none; }
+}
+
+@media (max-width: 680px) {
+  .case-back-float { display: none; }
 }
 
 /* fixed back button, mirrors #theme-toggle in the opposite corner */
@@ -863,7 +884,7 @@ section {
 }
 
 .case-meta {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -891,6 +912,7 @@ section {
 
 .case-img {
   width: 100%;
+  height: auto; /* pairs with width/height attributes so the box is reserved before load */
   display: block;
   border-radius: 16px;
   border: 1px solid var(--border);
@@ -905,7 +927,7 @@ section {
 
 /* body headings styled as small mono labels, same voice as section names on the homepage */
 .case-body h2 {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -914,17 +936,19 @@ section {
   margin-bottom: 12px;
 }
 
+/* 66ch keeps lines in the readable band; title and image still span the full 760px */
 .case-body p {
   font-size: var(--step-1);
   line-height: 1.75;
   color: var(--text);
-  max-width: none;
+  max-width: 66ch;
   margin-bottom: var(--space-xl);
 }
 
 .case-body ul {
   list-style: disc;
   padding-left: 1.5em;
+  max-width: 66ch;
   margin-bottom: var(--space-xl);
 }
 
@@ -950,7 +974,7 @@ section {
 }
 
 .case-cta:hover {
-  background: var(--text);
+  background: var(--brand-dark);
   color: var(--bg);
   transform: translateY(-2px);
 }
@@ -979,11 +1003,16 @@ section {
               box-shadow 0.4s ease;
 }
 
-/* gentle lift + brand-tinted shadow on hover — reads premium, not flashy */
+/* gentle lift + soft shadow on hover — reads premium, not flashy */
 .showcase-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-3px);
-  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.25);
+}
+
+/* a black shadow is invisible on #121213; border + lift carry the hover in dark mode */
+:root:not([data-theme="light"]) .showcase-card:hover {
+  box-shadow: none;
 }
 
 .showcase-media {
@@ -1020,15 +1049,6 @@ section {
 :root[data-theme="light"] .theme-dark-only { opacity: 0; }
 :root[data-theme="light"] .theme-light-only { opacity: 1; }
 
-/* dark-mode hover trick: reveal the light-mode screenshot underneath */
-:root:not([data-theme="light"]) .showcase-card:hover .theme-dark-only { opacity: 0; }
-:root:not([data-theme="light"]) .showcase-card:hover .theme-light-only { opacity: 1; }
-
-/* gentle dim: image steps back so the corner badge reads as the focal point */
-.showcase-card:hover .showcase-media img {
-  filter: brightness(0.9);
-}
-
 /* half-width cards stack their content vertically so text never gets squeezed into a narrow column */
 .showcase-info {
   display: flex;
@@ -1045,20 +1065,21 @@ section {
   gap: 24px;
 }
 
+/* one step between title and blurb, not three: the card no longer out-shouts the section h2 */
 .showcase-text h3 {
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   margin-bottom: 6px;
 }
 
 .showcase-text p {
-  font-size: var(--step--1);
-  line-height: 1.6;
+  font-size: var(--step-0);
+  line-height: 1.55;
   color: var(--text-muted);
   max-width: 52ch;
 }
 
 .showcase-agency {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1091,10 +1112,10 @@ section {
 }
 
 .showcase-tags span {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: var(--step--3);
+  font-family: var(--font-mono);
+  font-size: var(--step--2); /* 11.5px; the old step--3 landed at 10.7px */
   letter-spacing: 0.03em;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-muted);
@@ -1116,10 +1137,13 @@ section {
 }
 
 .showcase-link--dim {
+  display: inline-block;
   font-size: var(--step--1);
   font-weight: 400;
   color: var(--text-muted);
   border-bottom-color: transparent;
+  padding: 6px 0; /* taller tap area; negative margin keeps the card rhythm */
+  margin: -6px 0;
 }
 
 .showcase-link--dim:hover {
@@ -1266,7 +1290,7 @@ body.modal-open #theme-toggle {
 }
 
 .cv-modal-title {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1296,8 +1320,8 @@ body.modal-open #theme-toggle {
 }
 
 .cv-modal-close {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: transparent;
@@ -1391,7 +1415,7 @@ button.hero-cta-primary {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1402,7 +1426,6 @@ button.hero-cta-primary {
   font-weight: 400;
   letter-spacing: 0.03em;
   color: var(--text-muted);
-  opacity: 0.7;
 }
 
 .contact-form input,
@@ -1418,10 +1441,11 @@ button.hero-cta-primary {
   transition: border-color 0.2s ease;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
   outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); /* soft ring inside the field's own shape */
 }
 
 .contact-form textarea {
@@ -1450,6 +1474,7 @@ button.hero-cta-primary {
 }
 
 .form-status.is-error { color: #e5534b; }
+:root[data-theme="light"] .form-status.is-error { color: #b8322b; } /* 5.5:1 on the light surface */
 .form-status.is-success { color: var(--accent); }
 
 .about-facts {
@@ -1462,7 +1487,7 @@ button.hero-cta-primary {
 /* facts as thin ruled rows instead of dash bullets — table-like, more editorial */
 .about-facts li {
   position: relative;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: 0.02em;
   color: var(--text-muted);
@@ -1621,13 +1646,15 @@ button.hero-cta-primary {
   margin-top: var(--space-2xl);
   padding-top: var(--space-m);
   border-top: 1px solid var(--border);
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
 .back-top {
+  display: inline-block;
+  padding: 8px 0; /* tap target */
   color: var(--text-muted);
   transition: color 0.15s ease;
 }
@@ -1666,20 +1693,13 @@ button.hero-cta-primary {
   }
 
   /* Hero */
-  /* full viewport tall so the bust-peek avatar has the hero's own bottom space to occupy,
-     and the next section (interstitial) always starts below the fold — no overlap at rest */
+  /* while the mobile avatar is hidden (see .hero-avatar TEMP above) the hero hugs its
+     content. When she comes back, restore `min-height: 85dvh` here and
+     `.interstitial { border-top: none; padding-top: 0; }` so she has room to peek */
   #hero {
-    min-height: 85dvh;
     padding-top: 72px;
     padding-bottom: 40px;
     margin-bottom: 40px;
-  }
-
-  /* the fixed avatar peeks in this zone; a hard top rule here would slice across her,
-     so on mobile the interstitial separates on whitespace alone */
-  .interstitial {
-    border-top: none;
-    padding-top: 0;
   }
 
   .eyebrow {
@@ -1886,7 +1906,7 @@ button.hero-cta-primary {
 }
 
 .more-work-title {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.06em;
   text-transform: uppercase;

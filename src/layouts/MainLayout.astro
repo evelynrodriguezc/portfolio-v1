@@ -22,30 +22,47 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
     <link rel="icon" href="/favicon.ico?v=5" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
-    <meta name="theme-color" content="#121110" />
+    <!-- matches --bg; the toggle script swaps it with the theme -->
+    <meta name="theme-color" content="#121213" />
+    <meta name="color-scheme" content="dark light" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://evelynr.dev/og.png" />
-    <meta property="og:image:width" content="2890" />
-    <meta property="og:image:height" content="1518" />
+    <meta property="og:image" content="https://evelynr.dev/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Evelyn Rodríguez, software engineer portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://evelynr.dev/og.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script is:inline>
       // is:inline stops Astro from bundling/deferring this script, so it runs
-      // before first paint and the page never flashes the wrong theme
-      const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.dataset.theme = saved;
+      // before first paint and the page never flashes the wrong theme.
+      // First visit follows the OS preference; the toggle's choice wins afterwards.
+      const saved = localStorage.getItem('theme')
+        || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = saved;
+      document.querySelector('meta[name="theme-color"]').content = saved === 'light' ? '#F1F1F0' : '#121213';
       // js flag: reveal styles gate on this so no-JS users still see content
       document.documentElement.classList.add('js');
     </script>
   </head>
 
   <body>
+    <!-- inline SVGs instead of ☀/☾ text glyphs: the symbol font differs per OS, these don't -->
     <button id="theme-toggle" aria-label="Toggle color theme">
-      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+      </svg>
     </button>
     <main>
       <slot />
@@ -58,6 +75,8 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
         const next = root.dataset.theme === 'light' ? 'dark' : 'light';
         root.dataset.theme = next;
         localStorage.setItem('theme', next);
+        const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = next === 'light' ? '#F1F1F0' : '#121213';
       });
 
       // mobile bust-peek avatar: slides away once the visitor starts scrolling

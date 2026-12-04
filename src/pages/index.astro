@@ -70,7 +70,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   <section id="work">
     <div class="section-side">
       <span class="section-num">01</span>
-      <span class="section-name">client work</span>
+      <h2 class="section-name">client work</h2>
     </div>
     <div class="section-content">
 
@@ -78,7 +78,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 
       <article class="showcase-card scroll-reveal">
         <a href="/work/delmain" class="showcase-media">
-          <img src="/delmain1.png" alt="Jackson Family Dental website" loading="lazy" />
+          <img src="/delmain1.webp" alt="Jackson Family Dental website" width="1400" height="741" loading="lazy" />
         </a>
         <div class="showcase-info">
           <div class="showcase-text">
@@ -98,7 +98,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 
       <article class="showcase-card scroll-reveal showcase-extra" style="--reveal-delay: 0.1s">
         <a href="/work/simply-heating" class="showcase-media">
-          <img src="/pekan1.png" alt="Simply Heating website" loading="lazy" />
+          <img src="/pekan1.webp" alt="Simply Heating website" width="1400" height="769" loading="lazy" />
         </a>
         <div class="showcase-info">
           <div class="showcase-text">
@@ -155,7 +155,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   <section id="projects">
     <div class="section-side">
       <span class="section-num">02</span>
-      <span class="section-name">side projects</span>
+      <h2 class="section-name">side projects</h2>
     </div>
     <div class="section-content">
 
@@ -163,8 +163,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 
       <article class="showcase-card showcase-card--wide scroll-reveal">
         <a href="https://nova.evelynr.dev" target="_blank" rel="noopener" class="showcase-media">
-          <img src="/nova-dark.png" alt="Nova project management dashboard" class="theme-dark-only" loading="lazy" />
-          <img src="/nova-light.png" alt="Nova project management dashboard" class="theme-light-only" loading="lazy" />
+          <img src="/nova-dark.webp" alt="Nova project management dashboard" class="theme-dark-only" width="1400" height="771" loading="lazy" />
+          <!-- empty alt: same picture as above, screen readers shouldn't hear it twice -->
+          <img src="/nova-light.webp" alt="" class="theme-light-only" width="1400" height="776" loading="lazy" />
         </a>
         <div class="showcase-info">
           <div class="showcase-text">
@@ -183,7 +184,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
       <article class="showcase-card scroll-reveal" style="--reveal-delay: 0.08s">
         <a href="/work/echo-vault" class="showcase-media">
           <img src="/echo-vault-dark.png" alt="Echo Vault: 95 out of 100 on the hidden test set" class="theme-dark-only" loading="lazy" />
-          <img src="/echo-vault-light.png" alt="Echo Vault: 95 out of 100 on the hidden test set" class="theme-light-only" loading="lazy" />
+          <img src="/echo-vault-light.png" alt="" class="theme-light-only" loading="lazy" />
         </a>
         <div class="showcase-info">
           <div class="showcase-text">
@@ -202,7 +203,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 
       <article class="showcase-card scroll-reveal showcase-extra" style="--reveal-delay: 0.16s">
         <a href="https://smart-home-solutions.evelynr.dev" target="_blank" rel="noopener" class="showcase-media">
-          <img src="/smart-homes-s-ss.png" alt="SmartHome product site" loading="lazy" />
+          <img src="/smart-homes-s-ss.webp" alt="SmartHome product site" width="1400" height="799" loading="lazy" />
         </a>
         <div class="showcase-info">
           <div class="showcase-text">
@@ -265,7 +266,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   <section id="about">
     <div class="section-side">
       <span class="section-num">03</span>
-      <span class="section-name">how i work</span>
+      <h2 class="section-name">how i work</h2>
     </div>
     <div class="section-content">
     <p class="about-text scroll-reveal">
@@ -278,7 +279,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
       <li class="fact-extra">Remote, international teams</li>
     </ul>
     <p class="about-cv scroll-reveal" style="--reveal-delay: 0.1s">
-      <a href="/cv.pdf" class="about-cv-link" data-cv-open>View my resume <span class="arrow arrow-out">↗</span></a>
+      <a href="/cv.pdf" target="_blank" rel="noopener" class="about-cv-link" data-cv-open>View my resume <span class="arrow arrow-out">↗</span></a>
     </p>
     </div>
   </section>
@@ -287,7 +288,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   <section id="contact">
     <div class="section-side">
       <span class="section-num">04</span>
-      <span class="section-name">contact</span>
+      <h2 class="section-name">contact</h2>
     </div>
     <div class="section-content">
     <h2 class="contact-heading scroll-reveal">Let's work <span class="accent-word">together</span>.</h2>
@@ -313,19 +314,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
         </svg>
       </a>
     </div>
-    <div class="footer-bar">
+    <footer class="footer-bar">
       <span>© 2026 Evelyn Rodríguez</span>
       <a href="#hero" class="back-top">Back to top ↑</a>
-    </div>
+    </footer>
     </div>
   </section>
 
   <!-- CV modal viewer -->
   <div id="cv-modal" class="cv-modal" hidden>
     <div class="cv-modal-backdrop" data-cv-close></div>
-    <div class="cv-modal-panel" role="dialog" aria-modal="true" aria-label="Resume">
+    <div class="cv-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
       <div class="cv-modal-header">
-        <span class="cv-modal-title">Resume</span>
+        <span class="cv-modal-title" id="cv-modal-title">Resume</span>
         <div class="cv-modal-actions">
           <a href="/cv.pdf" download class="cv-modal-btn">Download</a>
           <button type="button" class="cv-modal-close" data-cv-close aria-label="Close">✕</button>
@@ -338,9 +339,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   <!-- Contact form modal -->
   <div id="contact-modal" class="cv-modal" hidden>
     <div class="cv-modal-backdrop" data-form-close></div>
-    <div class="cv-modal-panel cv-modal-panel--form" role="dialog" aria-modal="true" aria-label="Send a message">
+    <div class="cv-modal-panel cv-modal-panel--form" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
       <div class="cv-modal-header">
-        <span class="cv-modal-title">Send a message</span>
+        <span class="cv-modal-title" id="contact-modal-title">Send a message</span>
         <div class="cv-modal-actions">
           <button type="button" class="cv-modal-close" data-form-close aria-label="Close">✕</button>
         </div>
@@ -438,18 +439,43 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
     }
   };
 
-  const openCv = () => {
-    cvModal?.removeAttribute('hidden');
+  // shared modal plumbing: move focus into the dialog, make everything behind it inert
+  // (not tabbable, not read by screen readers), and hand focus back to the opener on close.
+  // The modals live inside <main>, so its siblings go inert rather than <main> itself.
+  let lastOpener: HTMLElement | null = null;
+  const behindModal = (modal: HTMLElement) =>
+    [...(document.querySelector('main')?.children ?? []), document.getElementById('theme-toggle')]
+      .filter((el): el is HTMLElement => el instanceof HTMLElement && el !== modal);
+  const openModal = (modal: HTMLElement) => {
+    lastOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    modal.removeAttribute('hidden');
+    behindModal(modal).forEach((el) => el.setAttribute('inert', ''));
     document.body.style.overflow = 'hidden';
     document.body.classList.add('modal-open');
-    renderCv();
+    modal.querySelector<HTMLElement>('.cv-modal-close')?.focus();
   };
-  const closeCv = () => {
-    cvModal?.setAttribute('hidden', '');
+  const closeModal = (modal: HTMLElement) => {
+    modal.setAttribute('hidden', '');
+    behindModal(modal).forEach((el) => el.removeAttribute('inert'));
     document.body.style.overflow = '';
     document.body.classList.remove('modal-open');
+    lastOpener?.focus();
+    lastOpener = null;
   };
-  cvOpeners.forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openCv(); }));
+
+  const openCv = () => {
+    if (!cvModal) return;
+    openModal(cvModal);
+    renderCv();
+  };
+  const closeCv = () => { if (cvModal) closeModal(cvModal); };
+  cvOpeners.forEach((el) => el.addEventListener('click', (e) => {
+    // phones: skip the ~1.7 MB pdf.js render into a 335px panel and let the native
+    // viewer open /cv.pdf (the link carries target="_blank")
+    if (window.matchMedia('(max-width: 680px)').matches) return;
+    e.preventDefault();
+    openCv();
+  }));
   cvClosers.forEach((el) => el.addEventListener('click', closeCv));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && cvModal && !cvModal.hasAttribute('hidden')) closeCv();
@@ -462,18 +488,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
   // pending auto-close after a successful send; cleared if the visitor closes first
   let formCloseTimer: number | undefined;
   const openForm = () => {
-    contactModal?.removeAttribute('hidden');
-    document.body.style.overflow = 'hidden';
-    document.body.classList.add('modal-open');
+    if (!contactModal) return;
+    openModal(contactModal);
+    // land on the first field, not the close button: the visitor came here to type
+    contactModal.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
   };
   const closeForm = () => {
     window.clearTimeout(formCloseTimer);
     // drop the success note so the form opens clean next time
     const status = document.getElementById('form-status');
     if (status?.classList.contains('is-success')) { status.className = 'form-status'; status.textContent = ''; }
-    contactModal?.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-    document.body.classList.remove('modal-open');
+    if (contactModal) closeModal(contactModal);
   };
   formOpeners.forEach((el) => el.addEventListener('click', openForm));
   formClosers.forEach((el) => el.addEventListener('click', closeForm));
