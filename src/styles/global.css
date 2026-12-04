@@ -925,6 +925,11 @@ section {
   transform: translateY(-2px);
 }
 
+/* theme-paired case image: only one of the two renders at a time */
+.case-img--light { display: none; }
+:root[data-theme="light"] .case-img--dark { display: none; }
+:root[data-theme="light"] .case-img--light { display: block; }
+
 /* body headings styled as small mono labels, same voice as section names on the homepage */
 .case-body h2 {
   font-family: var(--font-mono);
