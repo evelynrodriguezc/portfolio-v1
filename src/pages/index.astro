@@ -298,7 +298,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
     </div>
     <div class="section-content">
     <h2 class="contact-heading scroll-reveal">Let's work <span class="accent-word">together</span>.</h2>
-    <p class="contact-sub scroll-reveal" style="--reveal-delay: 0.08s">Available for remote contract or full-time roles: frontend, WordPress, workflow automation, AI evaluation. Or email <a href="#contact" class="contact-email" data-email>hi@evelynr.dev</a>.</p>
+    <p class="contact-sub scroll-reveal" style="--reveal-delay: 0.08s">Available for remote contract or full-time roles: frontend, WordPress, workflow automation, AI evaluation.</p>
     <div class="contact-cta-row scroll-reveal" style="--reveal-delay: 0.12s">
       <button type="button" class="hero-cta-primary" data-form-open>Get in touch <span class="arrow">→</span></button>
     </div>
@@ -380,10 +380,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 <script>
   const user = ['h', 'i'].join('');
   const domain = ['evelynr', 'dev'].join('.');
-  // icon button and the text link in the contact blurb both get the mailto
-  document.querySelectorAll<HTMLAnchorElement>('#email-link, [data-email]').forEach((link) => {
-    link.href = `mailto:${user}@${domain}`;
-  });
+  const link = document.getElementById('email-link') as HTMLAnchorElement | null;
+  if (link) link.href = `mailto:${user}@${domain}`;
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
