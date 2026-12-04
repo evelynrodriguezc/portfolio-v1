@@ -11,9 +11,10 @@
   --surface:       #1B1B1C;
   --text:          #E9EAEC;
   --text-muted:    #8F9096;
-  --brand:         #7A93E5;
-  --brand-dark:    #95A9EA;
-  --accent:        #7A93E5;
+  /* accent sampled from the avatar's sweater (#5473CB), lifted one step for 5.5:1 on --bg */
+  --brand:         #6B88DE;
+  --brand-dark:    #8AA2E8;
+  --accent:        #6B88DE;
   --border:        #2A2A2C;
   --border-light:  #1F1F21;
   --border-strong: #484A50;
@@ -370,20 +371,23 @@ section {
   padding-top: 32px;
 }
 
+/* running head in the margin: "01  CLIENT WORK" on one line, quiet, like a book's folio */
 .section-side {
   position: sticky;
   top: var(--space-l);
   align-self: start;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .section-num {
-  font-size: var(--step-3);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--accent);
 }
 
 /* an h2 for the document outline, styled as the small mono label it always was */
@@ -415,12 +419,13 @@ section {
   padding-top: 0;
 }
 
+/* regular weight at display size: a second voice next to the bold uppercase headline */
 .interstitial p {
-  font-size: var(--step-3);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  max-width: 38ch;
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem); /* just under the hero h1 (3.3rem): speaks, doesn't shout */
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 30ch;
   margin-left: auto;
   text-align: right;
   text-wrap: balance;
@@ -551,28 +556,12 @@ section {
   display: none;
 }
 
-/* terminal cursor after the last headline word: underscore style, step-blink (not fade)
-   like a real prompt */
+/* the full stop: same mark as the favicon's "e." — closes the headline, the name
+   and the sign-off. A typographic period, not a cursor. */
 .h1-full::after,
 .h1-short::after {
-  content: '';
-  display: inline-block;
-  width: 0.6ch;
-  height: 0.1em; /* thin bar on the baseline reads as the underscore cursor */
-  margin-left: 0.14em;
-  background: var(--accent);
-  animation: cursor-blink 1.2s steps(1) infinite;
-}
-
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .h1-full::after,
-  .h1-short::after {
-    animation: none; /* steady cursor, no blink */
-  }
+  content: '.';
+  color: var(--accent);
 }
 
 .accent-word {
@@ -611,7 +600,7 @@ section {
   align-items: center;
   gap: 10px;
   padding: 15px 32px;
-  border-radius: 999px; /* huge radius = pill shape regardless of button height */
+  border-radius: 6px; /* crisp corners: the avatar is the only soft shape on the page */
   background: var(--accent);
   color: var(--bg);
   font-size: var(--step-1);
@@ -642,7 +631,7 @@ section {
   gap: 10px;
   padding: 14px 30px; /* 1px less than primary on each side: the 1px border makes up the difference */
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: 6px;
   background: none;
   color: var(--accent);
   font-family: inherit;
@@ -759,33 +748,18 @@ section {
   }
 }
 
-/* mobile: bust-up peek rising from the bottom edge of the viewport. She sits in FRONT
-   of the page content so she cleanly occludes the interstitial/divider behind her
-   (pointer-events:none lets taps pass through); she rests below the stats so nothing
-   important is covered, and slides away on scroll */
+/* mobile: small and static, between the name bar and the headline (#hero is a flex
+   column under 680px; .hero-top takes order -2, she takes -1). The one thing a
+   phone visitor will remember, for ~175px of height. */
 @media (max-width: 680px) {
   .hero-avatar {
-    display: none; /* TEMP: avatar hidden on mobile — remove this line to restore */
-    position: fixed;
-    left: 68%; /* sits right of center so she doesn't cover the text/interstitial */
-    bottom: 7dvh; /* lifts her feet up to rest just above the hero divider line */
-    z-index: 3;
-    width: min(270px, 64vw);
-    /* --peek-y drops the figure so only head-to-bust peeks above the fold; shorter
-       screens raise it (drop her further) so she clears the stats + their rule lines */
-    --peek-y: 0%;
-    transform: translate(-50%, var(--peek-y));
-    pointer-events: none;
-    transition: transform 0.55s ease, opacity 0.55s ease;
-  }
-
-  /* short viewports: the tall hero content reaches into the peek zone, so shrink the
-     figure and drop her lower to keep her below the proof stats and the "Contact me" rule */
-  @media (max-height: 740px) {
-    .hero-avatar {
-      width: min(196px, 50vw);
-      --peek-y: 52%;
-    }
+    order: -1;
+    display: block;
+    width: 104px;
+    align-self: center;
+    margin-bottom: 24px;
+    position: relative;
+    isolation: isolate;
   }
 
   .hero-avatar img {
@@ -794,37 +768,17 @@ section {
     height: auto;
   }
 
-  /* feet are below the fold in the peek, and so is their shadow */
+  /* the ground shadow is tuned for the desktop size; skip it here */
   .hero-avatar::after {
     display: none;
   }
-
-  /* toggled by the scroll listener in MainLayout: slides down out of view */
-  .hero-avatar.avatar-away {
-    transform: translate(-50%, 120%);
-    opacity: 0;
-  }
 }
 
-@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
-  .hero-avatar {
-    transition: none; /* appears/disappears instantly instead of sliding */
-  }
-}
-
-/* mobile entrance: rises from below the edge after the text reveal stagger.
-   `backwards` keeps her hidden during the delay; NO forwards fill because the
-   end state IS the resting transform — a lingering fill would outrank the
-   .avatar-away class and break the scroll-away slide */
 @media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
   .hero-avatar {
-    animation: avatar-peek-in 0.7s cubic-bezier(0.22, 0.65, 0.2, 1) 0.45s backwards;
+    opacity: 0;
+    animation: avatar-in var(--dur-4) var(--ease-out) 0.07s forwards; /* arrives with the headline */
   }
-}
-
-@keyframes avatar-peek-in {
-  from { transform: translate(-50%, 120%); }
-  to { transform: translate(-50%, var(--peek-y)); }
 }
 
 /* dark mode gets no filter: a black drop-shadow is invisible on #121213, and the
@@ -1032,7 +986,7 @@ section {
   width: 100%;
   height: auto; /* pairs with width/height attributes so the box is reserved before load */
   display: block;
-  border-radius: 16px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   margin-bottom: var(--space-2xl);
   /* no hover: it isn't a link. Only the load fade. */
@@ -1083,7 +1037,7 @@ section {
   display: inline-flex;
   align-items: center;
   padding: 12px 26px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent);
   color: var(--bg);
   font-size: var(--step-0);
@@ -1112,7 +1066,7 @@ section {
 .showcase-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 4px; /* plates, not app cards */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1241,7 +1195,7 @@ section {
   letter-spacing: 0.03em;
   padding: 3px 9px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 3px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -1333,7 +1287,7 @@ section {
 /* about text sized up to a "statement": brighter and bigger than body copy, reads as a quote */
 .about-text {
   font-size: var(--step-2);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -1405,7 +1359,7 @@ body.modal-open #theme-toggle {
   width: min(100%, 900px);
   height: min(100%, 90vh);
   background: var(--surface);
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
@@ -1438,7 +1392,7 @@ body.modal-open #theme-toggle {
 
 .cv-modal-btn {
   padding: 8px 18px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent);
   color: var(--bg);
   font-size: var(--step--1);
@@ -1576,7 +1530,7 @@ button.hero-cta-primary {
 .contact-form textarea {
   width: 100%;
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
@@ -1804,13 +1758,6 @@ button.hero-cta-primary {
 
   .section-side {
     position: static;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .section-num {
-    font-size: var(--step-2);
   }
 }
 
@@ -1825,13 +1772,17 @@ button.hero-cta-primary {
   }
 
   /* Hero */
-  /* while the mobile avatar is hidden (see .hero-avatar TEMP above) the hero hugs its
-     content. When she comes back, restore `min-height: 85dvh` here and
-     `.interstitial { border-top: none; padding-top: 0; }` so she has room to peek */
+  /* flex column so the avatar can sit between the name bar and the headline */
   #hero {
+    display: flex;
+    flex-direction: column;
     padding-top: 72px;
     padding-bottom: 40px;
     margin-bottom: 40px;
+  }
+
+  .hero-top {
+    order: -2;
   }
 
   .eyebrow {
@@ -1995,7 +1946,6 @@ button.hero-cta-primary {
 .notfound-avatar img {
   width: clamp(140px, 22vw, 200px);
   height: auto;
-  border-radius: 20px;
 }
 
 .notfound-code {
