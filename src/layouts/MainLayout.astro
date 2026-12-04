@@ -70,14 +70,32 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
     </main>
     <Analytics />
     <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // theme toggle: the whole page crossfades in one View Transition (images included)
+      // instead of every color snapping on one frame and the pictures lagging behind
       const toggle = document.getElementById('theme-toggle') as HTMLButtonElement;
       toggle.addEventListener('click', () => {
         const root = document.documentElement;
         const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        root.dataset.theme = next;
-        localStorage.setItem('theme', next);
-        const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.content = next === 'light' ? '#F1F1F0' : '#121213';
+        const apply = () => {
+          root.dataset.theme = next;
+          localStorage.setItem('theme', next);
+          const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.content = next === 'light' ? '#F1F1F0' : '#121213';
+        };
+        if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
+        else apply();
+      });
+
+      // screenshots fade in once they've actually loaded (CSS hides img:not(.is-loaded))
+      document.querySelectorAll<HTMLImageElement>('.showcase-media img, .case-img').forEach((img) => {
+        const done = () => img.classList.add('is-loaded');
+        if (img.complete && img.naturalWidth) done();
+        else {
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+        }
       });
 
       // mobile bust-peek avatar: slides away once the visitor starts scrolling
@@ -92,20 +110,22 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
       }
 
       // scroll reveal: IntersectionObserver toggles .is-visible once, then unobserves.
-      // reduced-motion users skip the anim: mark everything visible immediately.
+      // Elements that enter in the same batch get a 60ms stagger so they arrive as one
+      // gesture; on slow scroll each one arrives alone. Reduced-motion users skip it.
       const revealTargets = document.querySelectorAll<HTMLElement>('.scroll-reveal');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce || !('IntersectionObserver' in window)) {
+      if (reduceMotion || !('IntersectionObserver' in window)) {
         revealTargets.forEach((el) => el.classList.add('is-visible'));
       } else {
         const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
+          entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
+            const el = entry.target as HTMLElement;
+            if (!el.style.getPropertyValue('--reveal-delay')) {
+              el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 60}ms`);
             }
+            el.classList.add('is-visible');
+            io.unobserve(el);
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
         revealTargets.forEach((el) => io.observe(el));
       }
     </script>

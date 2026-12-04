@@ -42,6 +42,16 @@
   --space-xl:  3rem;
   --space-2xl: 4rem;
   --space-section: clamp(3rem, 2.25rem + 3.5vw, 4.5rem);
+
+  /* Motion: one vocabulary for the whole site. --ease-out for entrances and lifts,
+     --ease-quick for hover color/border, --ease-inout for crossfades and morphs */
+  --ease-out:   cubic-bezier(0.22, 0.65, 0.2, 1);
+  --ease-quick: cubic-bezier(0.3, 0, 0, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 150ms;
+  --dur-2: 280ms;
+  --dur-3: 450ms;
+  --dur-4: 650ms;
 }
 
 /* light theme: same variable names, different values — every rule using var() adapts automatically */
@@ -60,9 +70,73 @@
 }
 
 /* ---- Base ---- */
-html {
-  scroll-behavior: smooth; /* anchor links glide instead of jump */
+/* in-page anchors scroll smoothly from the click handler; cross-page arrivals (/#work)
+   stay instant so they don't glide from the top and fight the page transition */
+section,
+.interstitial {
+  scroll-margin-top: var(--space-l); /* anchors land with air above the section label */
 }
+
+#hero {
+  scroll-margin-top: 0;
+}
+
+/* ---- Page transitions ----
+   cross-document View Transitions: the card screenshot morphs into the case-study
+   image, everything else crossfades. Browsers without support get today's hard cut. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-3);
+  animation-timing-function: var(--ease-inout);
+}
+
+::view-transition-old(root) {
+  animation: vt-out 180ms var(--ease-quick) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 320ms var(--ease-out) both;
+}
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+/* the shared screenshot is a clean geometry move, not a double exposure */
+::view-transition-image-pair(shot-delmain),
+::view-transition-image-pair(shot-simply),
+::view-transition-image-pair(shot-echo) {
+  isolation: auto;
+}
+
+::view-transition-old(shot-delmain), ::view-transition-new(shot-delmain),
+::view-transition-old(shot-simply), ::view-transition-new(shot-simply),
+::view-transition-old(shot-echo), ::view-transition-new(shot-echo) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* the toggle stays pinned while the page underneath crossfades */
+#theme-toggle {
+  view-transition-name: theme-toggle;
+}
+
+/* the new page is snapshotted before the observer runs: keep reveals opaque during capture */
+:root:active-view-transition .scroll-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Echo Vault ships a dark/light pair; only the visible twin carries the shared name */
+.theme-dark-only,
+.case-img--dark { view-transition-name: shot-echo; }
+:root[data-theme="light"] .theme-dark-only,
+:root[data-theme="light"] .case-img--dark { view-transition-name: none; }
+:root[data-theme="light"] .theme-light-only,
+:root[data-theme="light"] .case-img--light { view-transition-name: shot-echo; }
 
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -71,6 +145,13 @@ body {
   background-color: var(--bg);
   padding: 0 24px;
   position: relative;
+}
+
+/* no grey tap flash on phones; taps register without the 300ms double-tap wait */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* ::selection styles the highlight when text is selected — small detail that makes the accent color feel intentional everywhere */
@@ -89,7 +170,7 @@ body {
 .reveal-item {
   display: inline-block;
   transform: translateY(120%);
-  animation: rise 0.65s cubic-bezier(0.22, 0.65, 0.2, 1) forwards;
+  animation: rise var(--dur-4) var(--ease-out) forwards;
   animation-delay: var(--reveal-delay, 0s); /* each element sets its own stagger via a CSS variable */
 }
 
@@ -100,13 +181,18 @@ body {
 /* ---- Scroll reveal ----
    opacity+lift baseline gated by .js so no-JS users still see content.
    Observer swaps .is-visible on when element enters viewport. */
+/* short travel for text, a little more for cards; the observer sets --reveal-delay so
+   things that enter together arrive together (60ms apart), one by one on slow scroll */
 .js .scroll-reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.75s cubic-bezier(0.22, 0.65, 0.2, 1),
-              transform 0.75s cubic-bezier(0.22, 0.65, 0.2, 1);
+  transform: translateY(10px);
+  transition: opacity var(--dur-4) var(--ease-out),
+              transform var(--dur-4) var(--ease-out);
   transition-delay: var(--reveal-delay, 0s);
-  will-change: opacity, transform;
+}
+
+.js .showcase-card.scroll-reveal {
+  transform: translateY(16px);
 }
 
 .js .scroll-reveal.is-visible {
@@ -117,7 +203,7 @@ body {
 /* ---- Arrow nudge ---- */
 .arrow {
   display: inline-block; /* inline elements can't be transformed, inline-block can */
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 a:hover .arrow {
@@ -126,6 +212,10 @@ a:hover .arrow {
 
 a:hover .arrow-down {
   transform: translateY(3px);
+}
+
+a:hover .arrow-up {
+  transform: translateY(-3px);
 }
 
 a:hover .arrow-out {
@@ -164,27 +254,39 @@ a:hover .arrow-out {
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.15s ease;
+  display: grid;
+  place-items: center;
+  transition: border-color var(--dur-1) var(--ease-quick), transform var(--dur-1) var(--ease-quick);
 }
 
 #theme-toggle:hover {
   border-color: var(--border-strong);
 }
 
-/* dark theme shows sun (click = go light), light theme shows moon */
+#theme-toggle:active {
+  transform: scale(0.9);
+  transition-duration: 60ms;
+}
+
+/* both icons stacked in the same cell: the sun turns out as the moon turns in */
+#theme-toggle svg {
+  grid-area: 1 / 1;
+  transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-quick);
+}
+
 #theme-toggle .icon-moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
 }
 
 :root[data-theme="light"] #theme-toggle .icon-sun {
-  display: none;
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
 }
 
 :root[data-theme="light"] #theme-toggle .icon-moon {
-  display: block;
+  opacity: 1;
+  transform: none;
 }
 
 main {
@@ -384,7 +486,7 @@ section {
   height: 40px; /* 40px tap target; negative margin keeps the visual spacing of the old 28px box */
   margin: -6px;
   color: var(--text-muted);
-  transition: color 0.2s ease;
+  transition: color var(--dur-1) var(--ease-quick);
 }
 
 .hero-top-icon:hover {
@@ -515,13 +617,21 @@ section {
   font-size: var(--step-1);
   font-weight: 600;
   letter-spacing: 0.01em;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick), transform var(--dur-3) var(--ease-out);
 }
 
 .hero-cta-primary:hover {
   background: var(--brand-dark); /* same hover as the CV button: one pill behavior across the site */
   color: var(--bg);
-  transform: translateY(-2px); /* slight lift = tactile press-me feel */
+}
+
+/* press: a short settle so the click is felt, not just seen (lift lives in the hover block below) */
+.hero-cta-primary:active,
+.hero-cta-ghost:active,
+.case-cta:active,
+.cv-modal-btn:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
 }
 
 /* outline twin of the primary pill: same geometry, no fill, so it reads as the
@@ -540,7 +650,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick), transform var(--dur-3) var(--ease-out);
 }
 
 /* fills in on hover to match the primary pill: restrained at rest, full reward on approach */
@@ -767,7 +877,7 @@ section {
   /* fade lives on the wrapper, float on the img: two transforms can't share one element */
   .hero-avatar {
     opacity: 0;
-    animation: avatar-in 0.75s cubic-bezier(0.22, 0.65, 0.2, 1) 0.3s forwards;
+    animation: avatar-in var(--dur-4) var(--ease-out) 0.28s forwards; /* lands with the sub-headline step */
   }
 
   .hero-avatar img {
@@ -780,8 +890,10 @@ section {
   }
 }
 
+/* a small rise alongside the fade so she arrives the way the text does */
 @keyframes avatar-in {
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* gentle 5px lift: any higher and the fixed shadow reads as hovering */
@@ -830,7 +942,7 @@ section {
   color: var(--text);
   margin-bottom: 48px;
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-quick), border-color var(--dur-1) var(--ease-quick);
 }
 
 .case-back:hover {
@@ -865,12 +977,18 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick), transform var(--dur-1) var(--ease-quick);
 }
 
 .case-back-float:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+.case-back-float:active,
+.cv-modal-close:active {
+  transform: scale(0.9);
+  transition-duration: 60ms;
 }
 
 .case-study h1 {
@@ -902,7 +1020,7 @@ section {
   border-bottom: 1px solid var(--accent);
   padding-bottom: 2px;
   margin-bottom: var(--space-xl);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-quick), border-color var(--dur-1) var(--ease-quick);
 }
 
 .case-live:hover {
@@ -917,12 +1035,8 @@ section {
   border-radius: 16px;
   border: 1px solid var(--border);
   margin-bottom: var(--space-2xl);
-  transition: border-color 0.3s ease, transform 0.5s cubic-bezier(0.22, 0.65, 0.2, 1);
-}
-
-.case-img:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+  /* no hover: it isn't a link. Only the load fade. */
+  transition: opacity var(--dur-3) var(--ease-out);
 }
 
 /* theme-paired case image: only one of the two renders at a time */
@@ -975,13 +1089,12 @@ section {
   font-size: var(--step-0);
   font-weight: 600;
   margin-top: 8px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick), transform var(--dur-3) var(--ease-out);
 }
 
 .case-cta:hover {
   background: var(--brand-dark);
   color: var(--bg);
-  transform: translateY(-2px);
 }
 
 /* ---- Showcase cards ---- */
@@ -1003,21 +1116,20 @@ section {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease,
-              transform 0.4s cubic-bezier(0.22, 0.65, 0.2, 1),
-              box-shadow 0.4s ease;
+  transition: border-color var(--dur-1) var(--ease-quick),
+              background var(--dur-1) var(--ease-quick),
+              transform var(--dur-3) var(--ease-out),
+              box-shadow var(--dur-3) var(--ease-out);
 }
 
-/* gentle lift + soft shadow on hover — reads premium, not flashy */
-.showcase-card:hover {
+/* press: the lift settles back for a frame (hover lives in the pointer block below) */
+.showcase-card:has(a:active) {
+  transform: translateY(0) scale(0.995);
+  transition-duration: 80ms;
+}
+
+.showcase-card:has(.showcase-media:focus-visible) {
   border-color: var(--border-strong);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.25);
-}
-
-/* a black shadow is invisible on #121213; border + lift carry the hover in dark mode */
-:root:not([data-theme="light"]) .showcase-card:hover {
-  box-shadow: none;
 }
 
 .showcase-media {
@@ -1026,8 +1138,8 @@ section {
   overflow: hidden;
   aspect-ratio: 16 / 9; /* locks image box shape before image loads, no layout jump */
   border-bottom: 1px solid var(--border);
+  background: var(--border-light); /* calm surface until the screenshot arrives */
 }
-
 
 .showcase-card--wide .showcase-media {
   aspect-ratio: 21 / 9;
@@ -1039,15 +1151,22 @@ section {
   object-fit: cover;
   object-position: top;
   display: block;
-  transition: filter 0.35s ease;
+  transform-origin: top;
+  transition: transform var(--dur-4) var(--ease-out), opacity var(--dur-3) var(--ease-out);
 }
 
-/* theme-conditional images: stacked absolutely so opacity can crossfade */
+/* screenshots dissolve into their frames instead of popping in (JS adds .is-loaded) */
+.js .showcase-media img:not(.is-loaded),
+.js .case-img:not(.is-loaded) {
+  opacity: 0;
+}
+
+/* theme-conditional images: stacked absolutely; the theme crossfade is handled by the
+   View Transition on toggle, so no extra opacity transition here (it would double-fade) */
 .showcase-media .theme-dark-only,
 .showcase-media .theme-light-only {
   position: absolute;
   inset: 0;
-  transition: opacity 0.4s ease, filter 0.35s ease;
 }
 
 .theme-light-only { opacity: 0; }
@@ -1133,7 +1252,7 @@ section {
   color: var(--accent);
   border-bottom: 1px solid var(--accent);
   padding-bottom: 2px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-quick), border-color var(--dur-1) var(--ease-quick);
 }
 
 .showcase-link:hover {
@@ -1236,7 +1355,7 @@ section {
   color: var(--accent);
   border-bottom: 1px solid var(--accent);
   padding-bottom: 2px;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color var(--dur-1) var(--ease-quick), border-color var(--dur-1) var(--ease-quick);
   cursor: pointer;
 }
 
@@ -1268,7 +1387,16 @@ body.modal-open #theme-toggle {
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
-  animation: cv-fade 0.25s ease;
+  animation: cv-fade var(--dur-2) var(--ease-quick);
+}
+
+/* close runs the open animations in reverse; JS removes [hidden] after animationend */
+.cv-modal.is-closing .cv-modal-backdrop {
+  animation: cv-fade 180ms var(--ease-quick) reverse forwards;
+}
+
+.cv-modal.is-closing .cv-modal-panel {
+  animation: cv-in 180ms var(--ease-quick) reverse forwards;
 }
 
 .cv-modal-panel {
@@ -1282,7 +1410,7 @@ body.modal-open #theme-toggle {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: cv-in 0.35s cubic-bezier(0.22, 0.65, 0.2, 1);
+  animation: cv-in var(--dur-3) var(--ease-out);
 }
 
 .cv-modal-header {
@@ -1315,13 +1443,12 @@ body.modal-open #theme-toggle {
   color: var(--bg);
   font-size: var(--step--1);
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background var(--dur-1) var(--ease-quick), transform var(--dur-3) var(--ease-out);
 }
 
 .cv-modal-btn:hover {
   background: var(--brand-dark);
   color: var(--bg);
-  transform: translateY(-1px);
 }
 
 .cv-modal-close {
@@ -1336,7 +1463,7 @@ body.modal-open #theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.15s ease, color 0.2s ease;
+  transition: border-color var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick), transform var(--dur-1) var(--ease-quick);
 }
 
 .cv-modal-close:hover {
@@ -1357,6 +1484,17 @@ body.modal-open #theme-toggle {
   gap: 12px;
 }
 
+/* while pdf.js and the PDF download, say so instead of showing an empty panel */
+.cv-modal-frame:empty::before {
+  content: 'Loading resume…';
+  margin: auto;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 /* native-viewer fallback when pdf.js can't render (fills the modal frame) */
 .cv-fallback-frame {
   flex: 1;
@@ -1375,6 +1513,7 @@ body.modal-open #theme-toggle {
   display: block;
   border-radius: 6px;
   box-shadow: 0 4px 20px -12px rgba(0, 0, 0, 0.5);
+  animation: cv-fade var(--dur-2) var(--ease-quick); /* pages fade in as they render */
 }
 
 @keyframes cv-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -1443,7 +1582,7 @@ button.hero-cta-primary {
   color: var(--text);
   font: inherit;
   font-size: var(--step-0);
-  transition: border-color 0.2s ease;
+  transition: border-color var(--dur-1) var(--ease-quick), box-shadow var(--dur-1) var(--ease-quick);
 }
 
 .contact-form input:focus-visible,
@@ -1498,7 +1637,6 @@ button.hero-cta-primary {
   color: var(--text-muted);
   border-top: 1px solid var(--border);
   padding: 14px 0 14px 22px;
-  transition: color 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease;
 }
 
 /* small accent square left of each row — quiet brand cue, editorial not decorative */
@@ -1513,19 +1651,9 @@ button.hero-cta-primary {
   background: var(--accent);
   transform: translateY(-50%);
   opacity: 0.55;
-  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.about-facts li:hover {
-  color: var(--text);
-  border-top-color: var(--border-strong);
-  padding-left: 26px;
-}
-
-.about-facts li:hover::before {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.15);
-}
+/* no hover on the fact rows: they aren't links, and a reaction promises a click */
 
 @media (max-width: 680px) {
   #about {
@@ -1544,10 +1672,6 @@ button.hero-cta-primary {
 
   .about-facts li::before {
     top: calc(12px + 0.8em);
-  }
-
-  .about-facts li:hover {
-    padding-left: 24px;
   }
 
   /* six chips crowd a phone screen; keep the four strongest */
@@ -1605,7 +1729,7 @@ button.hero-cta-primary {
   background-size: 0% 2px, 100% 2px;
   background-position: left bottom, left bottom;
   background-repeat: no-repeat;
-  transition: color 0.2s ease, background-size 0.35s ease;
+  transition: color var(--dur-1) var(--ease-quick), background-size var(--dur-3) var(--ease-out);
 }
 
 .contact-link-item:hover {
@@ -1621,12 +1745,16 @@ button.hero-cta-primary {
   width: 44px;
   height: 44px;
   color: var(--text-muted);
-  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.22, 0.65, 0.2, 1);
+  transition: color var(--dur-1) var(--ease-quick), transform var(--dur-3) var(--ease-out);
 }
 
 .contact-icon-link:hover {
   color: var(--accent);
-  transform: translateY(-2px) scale(1.08);
+}
+
+.contact-icon-link:active {
+  transform: scale(0.92);
+  transition-duration: 60ms;
 }
 
 .contact-icon-link svg {
@@ -1660,7 +1788,7 @@ button.hero-cta-primary {
   display: inline-block;
   padding: 8px 0; /* tap target */
   color: var(--text-muted);
-  transition: color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-quick);
 }
 
 .back-top:hover {
@@ -1890,10 +2018,6 @@ button.hero-cta-primary {
 
 /* users with "reduce motion" set in their OS get a still site: accessibility requirement, not optional */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
@@ -1901,6 +2025,13 @@ button.hero-cta-primary {
 
   .reveal-item {
     transform: none;
+  }
+
+  /* the page-transition pseudo-elements live on the root, outside the * selector */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -1927,6 +2058,7 @@ button.hero-cta-primary {
 
 .more-work li {
   border-bottom: 1px solid var(--border);
+  transition: border-color var(--dur-1) var(--ease-quick);
 }
 
 .more-work a,
@@ -1941,6 +2073,7 @@ button.hero-cta-primary {
 
 .more-work-name {
   font-weight: 600;
+  transition: color var(--dur-1) var(--ease-quick);
 }
 
 .more-work-desc {
@@ -1952,14 +2085,74 @@ button.hero-cta-primary {
 .more-work-desc .desc-short { display: none; }
 
 .more-work-link {
+  display: inline-block;
   font-size: var(--step--1);
   font-weight: 600;
   color: var(--accent);
-  transition: color 0.15s ease;
+  transition: color var(--dur-1) var(--ease-quick), transform var(--dur-2) var(--ease-out);
 }
 
-.more-work a:hover .more-work-link {
-  color: var(--brand-dark);
+.more-work a:active {
+  opacity: 0.7;
+}
+
+/* ---- Pointer hover ----
+   everything that lifts or moves on hover lives here, so a tap on a phone never
+   leaves a card stuck in its hover state. Color-only hovers stay where they are. */
+@media (hover: hover) and (pointer: fine) {
+  .showcase-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.25);
+  }
+
+  /* a black shadow is invisible on #121213: the surface warms one step instead */
+  :root:not([data-theme="light"]) .showcase-card:hover {
+    box-shadow: none;
+    background: color-mix(in srgb, var(--surface) 94%, var(--text));
+  }
+
+  /* the screenshot eases outward a hair inside its frame */
+  .showcase-card:hover .showcase-media img {
+    transform: scale(1.025);
+  }
+
+  /* the whole card answers: link color and arrow move with the lift */
+  .showcase-card:hover .showcase-link {
+    color: var(--brand-dark);
+    border-color: var(--brand-dark);
+  }
+
+  .showcase-card:hover .showcase-link .arrow {
+    transform: translateX(3px);
+  }
+
+  .showcase-card:hover .showcase-link .arrow-out {
+    transform: translate(2px, -2px);
+  }
+
+  .hero-cta-primary:hover,
+  .case-cta:hover,
+  .cv-modal-btn:hover {
+    transform: translateY(-2px); /* slight lift = tactile press-me feel */
+  }
+
+  .contact-icon-link:hover {
+    transform: translateY(-2px) scale(1.08);
+  }
+
+  .more-work li:has(a:hover) {
+    border-bottom-color: var(--border-strong);
+  }
+
+  .more-work a:hover .more-work-name {
+    color: var(--accent);
+  }
+
+  .more-work a:hover .more-work-link {
+    color: var(--brand-dark);
+    transform: translateX(3px);
+  }
 }
 
 @media (max-width: 680px) {

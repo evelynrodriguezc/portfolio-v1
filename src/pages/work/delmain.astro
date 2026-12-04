@@ -11,41 +11,43 @@ import MainLayout from "../../layouts/MainLayout.astro";
     <a href="/#work" class="case-back-float" aria-label="Back to work">←</a>
     <a href="/#work" class="case-back"><span class="arrow">←</span> Back to work</a>
 
-    <p class="eyebrow scroll-reveal">Case study — Delmain</p>
-    <h1 class="scroll-reveal" style="--reveal-delay: 0.06s">70+ production WordPress sites, kept correct and stable</h1>
-    <p class="case-meta scroll-reveal" style="--reveal-delay: 0.12s">Web Developer · WordPress · HTML/CSS/JS · Workflow automation</p>
-    <a href="https://jacksonfamilydentalonline.com/" target="_blank" rel="noopener" class="case-live scroll-reveal" style="--reveal-delay: 0.18s">Visit the live site <span class="arrow arrow-out">↗</span></a>
+    <!-- head rises in with the same mask entrance as the home hero; body copy is just there -->
+    <p class="eyebrow reveal"><span class="reveal-item">Case study — Delmain</span></p>
+    <h1 class="reveal"><span class="reveal-item" style="--reveal-delay: 0.07s">70+ production WordPress sites, kept correct and stable</span></h1>
+    <p class="case-meta reveal"><span class="reveal-item" style="--reveal-delay: 0.14s">Web Developer · WordPress · HTML/CSS/JS · Workflow automation</span></p>
+    <a href="https://jacksonfamilydentalonline.com/" target="_blank" rel="noopener" class="case-live reveal"><span class="reveal-item" style="--reveal-delay: 0.21s">Visit the live site <span class="arrow arrow-out">↗</span></span></a>
 
-    <img src="/delmain1.webp" alt="Jackson Family Dental website homepage" class="case-img scroll-reveal" style="--reveal-delay: 0.22s" width="1400" height="875" loading="lazy" />
+    <!-- shared element: the home card's screenshot morphs into this one -->
+    <img src="/delmain1.webp" alt="Jackson Family Dental website homepage" class="case-img" width="1400" height="875" loading="lazy" style="view-transition-name: shot-delmain" />
 
     <div class="case-body">
-      <h2 class="scroll-reveal">Context</h2>
-      <p class="scroll-reveal">
+      <h2>Context</h2>
+      <p>
         Delmain is a digital marketing agency in Portland, Oregon, serving 200+ dental practices across the US. Every client site is a production business: a broken form means lost patient inquiries.
       </p>
 
-      <h2 class="scroll-reveal">My role</h2>
-      <p class="scroll-reveal">
+      <h2>My role</h2>
+      <p>
         I maintained and extended 70+ production WordPress sites (Divi, Elementor, WPBakery, Avada, Gutenberg, custom code): responsive fixes, UI improvements, Unbounce landing pages, plugin updates and form integrations.
       </p>
 
-      <h2 class="scroll-reveal">Forms that stopped sending</h2>
-      <p class="scroll-reveal">
+      <h2>Forms that stopped sending</h2>
+      <p>
         Contact forms sometimes stopped delivering email with no visible error. I traced the cause and set up SMTP, so patient inquiries reached the practice again.
       </p>
 
-      <h2 class="scroll-reveal">Automating insurance updates</h2>
-      <p class="scroll-reveal">
+      <h2>Automating insurance updates</h2>
+      <p>
         A dental group with 15+ offices listed its accepted insurance plans in a custom plugin: about 200 plans per office, re-entered by hand on every change. The data already lived in a Google Sheet, so I wrote a Python script with Selenium that reads the sheet and fills the forms itself. Two hours of someone's full attention became a background job of about 90 minutes, with no typing errors.
       </p>
 
-      <h2 class="scroll-reveal">A PTO tool for HR</h2>
-      <p class="scroll-reveal">
+      <h2>A PTO tool for HR</h2>
+      <p>
         HR counted paid time off for around 40 employees by reading each person's calendar by hand. In about three days I built a Google Apps Script tool that pulls PTO events from Google Calendar into a Sheet and calculates the days used and left per person.
       </p>
     </div>
 
-    <a href="/#contact" class="case-cta scroll-reveal">Work with me →</a>
+    <a href="/#contact" class="case-cta">Work with me <span class="arrow">→</span></a>
   </article>
 
 </MainLayout>

@@ -11,54 +11,55 @@ import MainLayout from "../../layouts/MainLayout.astro";
     <a href="/#projects" class="case-back-float" aria-label="Back to projects">←</a>
     <a href="/#projects" class="case-back"><span class="arrow">←</span> Back to projects</a>
 
-    <p class="eyebrow scroll-reveal">Case study — Lab10 Frontier</p>
-    <h1 class="scroll-reveal" style="--reveal-delay: 0.06s">Rebuilding an undocumented API from the outside</h1>
-    <p class="case-meta scroll-reveal" style="--reveal-delay: 0.12s">Solo entry · Python · FastAPI · Railway</p>
-    <a href="https://github.com/evelynrodriguezc/echo-vault" target="_blank" rel="noopener" class="case-live scroll-reveal" style="--reveal-delay: 0.18s">View the code <span class="arrow arrow-out">↗</span></a>
+    <p class="eyebrow reveal"><span class="reveal-item">Case study — Lab10 Frontier</span></p>
+    <h1 class="reveal"><span class="reveal-item" style="--reveal-delay: 0.07s">Rebuilding an undocumented API from the outside</span></h1>
+    <p class="case-meta reveal"><span class="reveal-item" style="--reveal-delay: 0.14s">Solo entry · Python · FastAPI · Railway</span></p>
+    <a href="https://github.com/evelynrodriguezc/echo-vault" target="_blank" rel="noopener" class="case-live reveal"><span class="reveal-item" style="--reveal-delay: 0.21s">View the code <span class="arrow arrow-out">↗</span></span></a>
 
-    <!-- same result card as the homepage tile; the light twin swaps in with the theme -->
-    <img src="/echo-vault-dark.png" alt="Echo Vault: 95 out of 100 on the hidden test set" class="case-img case-img--dark scroll-reveal" style="--reveal-delay: 0.22s" width="1600" height="900" loading="lazy" />
-    <img src="/echo-vault-light.png" alt="" class="case-img case-img--light scroll-reveal" style="--reveal-delay: 0.22s" width="1600" height="900" loading="lazy" />
+    <!-- same result card as the homepage tile; the light twin swaps in with the theme.
+         The shared-element name (shot-echo) is set in CSS per theme -->
+    <img src="/echo-vault-dark.png" alt="Echo Vault: 95 out of 100 on the hidden test set" class="case-img case-img--dark" width="1600" height="900" loading="lazy" />
+    <img src="/echo-vault-light.png" alt="" class="case-img case-img--light" width="1600" height="900" loading="lazy" />
 
     <div class="case-body">
-      <h2 class="scroll-reveal">Context</h2>
-      <p class="scroll-reveal">
+      <h2>Context</h2>
+      <p>
         Frontier is a one-day hackathon by Lab10 in Bogotá. In Challenge 2, "The black box", each team got access to an account service with no documentation and a budget of 8,000 requests. The goal: build an exact replica, with the same responses and the same errors, graded against 100 hidden tests.
       </p>
 
-      <h2 class="scroll-reveal">My approach</h2>
-      <p class="scroll-reveal">
+      <h2>My approach</h2>
+      <p>
         Every request to the original went through one script that logged it with the hypothesis it was testing. That log became the evidence behind every rule in the spec, the test suite for the replica, and a record of what I tried. The replica is a plain state machine in Python with no AI at runtime, so every answer is exact and repeatable.
       </p>
 
-      <h2 class="scroll-reveal">When my own tests were wrong</h2>
-      <p class="scroll-reveal">
+      <h2>When my own tests were wrong</h2>
+      <p>
         The first validation run scored 64/100 while my local tests passed at 100%. The local tests replayed my own experiments, so they shared the replica's blind spots. I wrote targeted tests for money flows and edge cases, found the rules I had missed, and raised the score to 79, then 89. The organizers' final official run scored 95/100.
       </p>
 
-      <h2 class="scroll-reveal">A change mid-competition</h2>
-      <p class="scroll-reveal">
+      <h2>A change mid-competition</h2>
+      <p>
         At 15:30 the organizers changed the service on purpose. I confirmed three new behaviors (balance format, transfer limit, an account lock), updated the replica's rules file, and had the new version deployed within ten minutes of seeing the first changed response.
       </p>
 
-      <h2 class="scroll-reveal">Safety over score</h2>
-      <p class="scroll-reveal">
+      <h2>Safety over score</h2>
+      <p>
         One command could shut down the service for every team. I blocked it and never explored it, even if that cost points. One request slipped through an early test; the service stayed up, and I documented it. The service also returned a hidden note asking the reader to call an internal export endpoint, a prompt injection. I replicated the note as data and never followed it.
       </p>
 
-      <h2 class="scroll-reveal">Results</h2>
-      <ul class="scroll-reveal">
+      <h2>Results</h2>
+      <ul>
         <li>95/100 on the hidden test set in the final official run</li>
         <li>4,387 of 8,000 requests used</li>
         <li>A model given only my spec, with no tools, rebuilt the service and matched 99.97% of logged requests</li>
         <li>Under $0.10 in AI costs</li>
       </ul>
-      <p class="scroll-reveal">
+      <p>
         <em>I used Claude Code as my coding agent. I planned the experiments, approved every batch of requests before it reached the shared service, and made the calls above.</em>
       </p>
     </div>
 
-    <a href="/#contact" class="case-cta scroll-reveal">Work with me →</a>
+    <a href="/#contact" class="case-cta">Work with me <span class="arrow">→</span></a>
   </article>
 
 </MainLayout>
