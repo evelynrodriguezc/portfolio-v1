@@ -6,7 +6,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 ---
 
-<MainLayout title="Evelyn R. — Developer">
+<MainLayout title="Evelyn Rodríguez — Software Engineer">
 
   <!-- Hero -->
   <section id="hero">
@@ -37,7 +37,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
       <button type="button" class="hero-cta-ghost reveal-item" style="--reveal-delay: 0.26s" data-form-open>Get in touch <span class="arrow">→</span></button>
     </div>
     <div class="hero-availability-row reveal">
-      <span class="hero-availability reveal-item" style="--reveal-delay: 0.32s"><span class="status-dot"></span>Open to opportunities</span>
+      <span class="hero-availability reveal-item" style="--reveal-delay: 0.32s"><span class="status-dot"></span>Open to remote contract or full-time roles</span>
     </div>
     <div class="hero-proof reveal">
       <div class="proof-item reveal-item" style="--reveal-delay: 0.44s">
@@ -88,7 +88,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
           </div>
           <div class="showcase-meta">
             <div class="showcase-tags">
-              <span>WordPress</span><span>PHP</span><span>CSS</span><span>JavaScript</span>
+              <span>WordPress</span><span>JavaScript</span><span>Python</span><span>Apps Script</span>
             </div>
             <a href="/work/delmain" class="showcase-link">Case study →</a>
             <a href="https://jacksonfamilydentalonline.com/" target="_blank" rel="noopener" class="showcase-link showcase-link--dim">Live site ↗</a>
@@ -108,7 +108,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
           </div>
           <div class="showcase-meta">
             <div class="showcase-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              <span>WordPress</span><span>Elementor</span><span>HTML/CSS/JS</span>
             </div>
             <a href="/work/simply-heating" class="showcase-link">Case study →</a>
             <a href="https://simplyheating.ca" target="_blank" rel="noopener" class="showcase-link showcase-link--dim">Live site ↗</a>
@@ -120,6 +120,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
     <div class="more-work scroll-reveal">
       <p class="more-work-title">More work</p>
       <ul>
+        <li>
+          <div class="more-work-row">
+            <span class="more-work-name">IT services provider</span>
+            <span class="more-work-desc"><span class="desc-long">M365 onboarding portal (n8n, Graph API) for 1,000 users across 11 tenants, plus an LLM ticket classifier for an MSP</span><span class="desc-short">M365 onboarding portal and LLM ticket classifier for an MSP</span></span>
+          </div>
+        </li>
         <li class="more-work-mobile">
           <a href="/work/simply-heating">
             <span class="more-work-name">Simply Heating</span>
@@ -273,8 +279,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
       I enjoy building things people actually use: websites, interfaces, and small tools that make daily work easier. I care about clear design, fast pages, and code that keeps working long after launch.
     </p>
     <ul class="about-facts scroll-reveal" style="--reveal-delay: 0.05s">
-      <li>JavaScript · React · WordPress</li>
-      <li>Bachelor's Degree in Systems and Computer Engineering</li>
+      <li>JavaScript · React · WordPress · Python · n8n</li>
+      <li>Bachelor's Degree in Computer Science and Engineering</li>
       <li>English C1 / Spanish Native</li>
       <li class="fact-extra">Remote, international teams</li>
     </ul>
@@ -292,7 +298,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
     </div>
     <div class="section-content">
     <h2 class="contact-heading scroll-reveal">Let's work <span class="accent-word">together</span>.</h2>
-    <p class="contact-sub scroll-reveal" style="--reveal-delay: 0.08s">Available for remote work, contract or full-time: frontend, WordPress, workflow automation.</p>
+    <p class="contact-sub scroll-reveal" style="--reveal-delay: 0.08s">Available for remote contract or full-time roles: frontend, WordPress, workflow automation, AI evaluation. Or email <a href="#contact" class="contact-email" data-email>hi@evelynr.dev</a>.</p>
     <div class="contact-cta-row scroll-reveal" style="--reveal-delay: 0.12s">
       <button type="button" class="hero-cta-primary" data-form-open>Get in touch <span class="arrow">→</span></button>
     </div>
@@ -374,8 +380,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
 <script>
   const user = ['h', 'i'].join('');
   const domain = ['evelynr', 'dev'].join('.');
-  const link = document.getElementById('email-link') as HTMLAnchorElement | null;
-  if (link) link.href = `mailto:${user}@${domain}`;
+  // icon button and the text link in the contact blurb both get the mailto
+  document.querySelectorAll<HTMLAnchorElement>('#email-link, [data-email]').forEach((link) => {
+    link.href = `mailto:${user}@${domain}`;
+  });
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
