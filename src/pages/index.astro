@@ -49,7 +49,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
         <span class="proof-label">experience</span>
       </div>
     </div>
-    <picture class="hero-avatar">
+    <span class="hero-avatar">
+      <picture>
       <source srcset="/ER_avatar_800.webp" type="image/webp" />
       <img
         src="/ER_avatar_800.png"
@@ -59,6 +60,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
         fetchpriority="high"
       />
     </picture>
+      <img src="/ER_avatar_800-blink.webp" alt="" class="avatar-blink" width="800" height="1342" loading="lazy" aria-hidden="true" />
+    </span>
   </section>
 
   <!-- Interstitial -->
@@ -298,10 +301,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000
     </div>
     <div class="section-content">
     <div class="contact-head scroll-reveal">
-      <picture class="contact-avatar">
+      <span class="contact-avatar">
+        <picture>
         <source srcset="/ER_avatar_800.webp" type="image/webp" />
         <img src="/ER_avatar_800.png" alt="" width="800" height="1342" loading="lazy" />
       </picture>
+        <img src="/ER_avatar_800-blink.webp" alt="" class="avatar-blink" width="800" height="1342" loading="lazy" aria-hidden="true" />
+      </span>
       <h2 class="contact-heading">Let's work <span class="accent-word">together.</span></h2>
     </div>
     <p class="contact-sub scroll-reveal" style="--reveal-delay: 0.08s">Available for remote contract or full-time roles: frontend, WordPress, workflow automation, AI evaluation.</p>

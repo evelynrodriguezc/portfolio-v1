@@ -2338,3 +2338,45 @@ button.hero-cta-primary {
   .more-work-desc .desc-long { display: none; }
   .more-work-desc .desc-short { display: inline; }
 }
+
+/* ---- Blink ----
+   A second render of the same avatar with the eyes closed sits on top of the base image
+   and shows for ~130ms every 5.2s. It inherits the base img's positioning rules
+   (".hero-avatar img" / ".contact-avatar img") and repeats the float animation so the
+   two layers move as one. Reduced motion kills the animation: the layer stays hidden. */
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  92% { opacity: 1; }
+  94.5% { opacity: 0; }
+}
+
+.avatar-blink {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 681px) {
+  .hero-avatar .avatar-blink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 681px) {
+  .hero-avatar .avatar-blink {
+    animation: avatar-float 7s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-avatar .avatar-blink {
+    animation: avatar-float 5s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+  }
+}
+
+.contact-avatar .avatar-blink {
+  animation: avatar-float 5s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+}
