@@ -742,7 +742,7 @@ section {
      grid never reaches the border; she is anchored to #hero's bottom edge instead and
      centred inside the right (40%) column by arithmetic on the same values the grid uses */
   .hero-avatar {
-    --avatar-w: min(clamp(240px, 30vw, 430px), calc((100svh - 150px) * 0.596)); /* tall: from the rule up to just under the name bar */
+    --avatar-w: min(clamp(230px, 27vw, 400px), calc((100svh - 200px) * 0.596)); /* from the rule up to a little above the headline */
     --col-w: calc((100% - clamp(24px, 4vw, 56px)) * 0.4);
     margin-right: clamp(0px, 3vw, 48px); /* nudged toward the text so the gap on her left shrinks */
     position: absolute;
