@@ -751,25 +751,34 @@ section {
    column under 680px; .hero-top takes order -2, she takes -1). The one thing a
    phone visitor will remember, for ~175px of height. */
 @media (max-width: 680px) {
-  /* circular portrait crop: the full figure at phone size floated like a sticker;
-     head and shoulders in a 96px circle read as a profile photo */
+  /* portrait disc the figure breaks out of: the head rises above the rim and the
+     waving hand crosses the left edge; below the equator only the disc shows.
+     The clip is a path() union (nonzero): an L-shaped box for the overflow zone
+     (full width down to the equator, plus a left strip for the hand) + the disc. */
   .hero-avatar {
     order: -1;
     display: block;
     width: 96px;
     height: 96px;
     align-self: center;
-    margin-bottom: 24px;
+    margin: 20px 0 24px; /* top margin = room for the head above the rim */
     position: relative;
-    overflow: hidden;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
     isolation: isolate;
+    clip-path: path('M -30 -40 H 126 V 48 H 0 V 66 H -30 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z');
   }
 
-  /* face sits at ~(67%, 22%) of the 800x1326 source; scale to 160% and offset so it
-     lands in the circle's center with the sweater's collar along the bottom edge */
+  .hero-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    z-index: -1;
+  }
+
+  /* face sits at ~(67%, 22%) of the 800x1326 source; at 160% and this offset the face
+     lands just above the disc's center, the hand at its equator */
   .hero-avatar img {
     display: block;
     position: absolute;
@@ -777,7 +786,8 @@ section {
     max-width: none;
     height: auto;
     left: -58%;
-    top: -8%;
+    top: -27%;
+    animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
   /* the ground shadow is tuned for the desktop size; skip it here */
