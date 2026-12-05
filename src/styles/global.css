@@ -239,15 +239,16 @@ a:hover .arrow-back {
   transition: transform var(--dur-2) var(--ease-out);
 }
 
+/* card hover stretches only the primary "Case study →" arrow, nothing else */
 a:hover .arrow-shaft,
 button:hover .arrow-shaft,
-.showcase-card:hover .arrow-shaft {
+.showcase-card:hover .showcase-link:not(.showcase-link--dim) .arrow-shaft {
   transform: scaleX(1);
 }
 
 a:hover .arrow-head,
 button:hover .arrow-head,
-.showcase-card:hover .arrow-head {
+.showcase-card:hover .showcase-link:not(.showcase-link--dim) .arrow-head {
   transform: translateX(0);
 }
 
@@ -268,13 +269,12 @@ button:hover .arrow-head,
   transform: translate(-100%, 100%);
 }
 
-a:hover .arrow-out .arrow-glyph,
-.showcase-card:hover .arrow-out .arrow-glyph {
+/* the ↗ swap only on direct hover of its own link (never from the card) */
+a:hover .arrow-out .arrow-glyph {
   transform: translate(100%, -100%);
 }
 
-a:hover .arrow-out .arrow-glyph--in,
-.showcase-card:hover .arrow-out .arrow-glyph--in {
+a:hover .arrow-out .arrow-glyph--in {
   transform: none;
 }
 
@@ -2284,11 +2284,6 @@ button.hero-cta-primary {
   :root:not([data-theme="light"]) .showcase-card:hover {
     box-shadow: none;
     background: color-mix(in srgb, var(--surface) 94%, var(--text));
-  }
-
-  /* the screenshot eases outward a hair inside its frame */
-  .showcase-card:hover .showcase-media img {
-    transform: scale(1.025);
   }
 
   /* the whole card answers: the primary link colors up with the lift (not the dim one) */
