@@ -818,7 +818,8 @@ section {
     margin: 20px 0 24px; /* top margin = room for the head above the rim */
     position: relative;
     isolation: isolate;
-    clip-path: circle(48px at 48px 48px); /* plain profile circle: nothing overflows */
+    border-radius: 50%;
+    overflow: hidden; /* plain profile circle */
   }
 
   .hero-avatar::before {
@@ -831,16 +832,14 @@ section {
     z-index: -1;
   }
 
-  /* face sits at ~(67%, 22%) of the 800x1326 source; at 150% and this offset the face
-     lands just above the disc's center, the hand at its equator */
+  /* dedicated 440x440 portrait crop (ER_avatar_portrait.webp): face centred by the crop itself */
   .hero-avatar img {
     display: block;
     position: absolute;
-    width: 150%;
-    max-width: none;
-    height: auto;
-    left: -56%;
-    top: 2%;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
     animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
@@ -1832,7 +1831,8 @@ button.hero-cta-primary {
   height: 96px;
   position: relative;
   isolation: isolate;
-  clip-path: circle(48px at 48px 48px); /* plain profile circle: nothing overflows */
+  border-radius: 50%;
+  overflow: hidden; /* plain profile circle */
 }
 
 .contact-avatar::before {
@@ -1848,11 +1848,10 @@ button.hero-cta-primary {
 .contact-avatar img {
   display: block;
   position: absolute;
-  width: 150%;
-  max-width: none;
-  height: auto;
-  left: -56%;
-  top: 2%;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
   animation: avatar-float 5s ease-in-out infinite alternate;
 }
 
