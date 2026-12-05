@@ -840,7 +840,6 @@ section {
     height: 100%;
     left: 0;
     top: 0;
-    animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
   /* the ground shadow is tuned for the desktop size; skip it here */
@@ -1852,7 +1851,6 @@ button.hero-cta-primary {
   height: 100%;
   left: 0;
   top: 0;
-  animation: avatar-float 5s ease-in-out infinite alternate;
 }
 
 @media (max-width: 800px) {
@@ -2372,10 +2370,10 @@ button.hero-cta-primary {
 
 @media (max-width: 680px) {
   .hero-avatar .avatar-blink {
-    animation: avatar-float 5s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+    animation: blink 5.2s steps(1, end) infinite;
   }
 }
 
 .contact-avatar .avatar-blink {
-  animation: avatar-float 5s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+  animation: blink 5.2s steps(1, end) infinite;
 }
