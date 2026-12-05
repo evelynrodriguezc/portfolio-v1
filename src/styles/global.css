@@ -1329,10 +1329,16 @@ section {
   margin-top: 0;
 }
 
+/* stack as one mono line separated by middots, same voice as the case-study meta line;
+   no chips, no boxes */
 .showcase-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
 }
 
 .showcase-card--wide .showcase-tags {
@@ -1340,14 +1346,12 @@ section {
 }
 
 .showcase-tags span {
-  font-family: var(--font-mono);
-  font-size: var(--step--2); /* 11.5px; the old step--3 landed at 10.7px */
-  letter-spacing: 0.03em;
-  padding: 3px 9px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text-muted);
   white-space: nowrap;
+}
+
+.showcase-tags span + span::before {
+  content: '·';
+  margin: 0 0.6em;
 }
 
 .showcase-link {
@@ -2290,16 +2294,8 @@ button.hero-cta-primary {
     background: color-mix(in srgb, var(--surface) 94%, var(--text));
   }
 
-  /* screenshots rest slightly desaturated so the raw client palettes don't fight the
-     page; the card you point at comes back to full color and eases outward a hair.
-     Filter only (never opacity: the theme-paired images rely on opacity). Touch
-     devices never see the grey state: this whole block is pointer-only. */
-  .showcase-media img {
-    filter: grayscale(0.7) brightness(0.95);
-  }
-
+  /* the screenshot eases outward a hair inside its frame */
   .showcase-card:hover .showcase-media img {
-    filter: none;
     transform: scale(1.025);
   }
 
