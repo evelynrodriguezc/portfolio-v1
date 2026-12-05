@@ -82,69 +82,19 @@ section,
   scroll-margin-top: 0;
 }
 
-/* ---- Page transitions ----
-   cross-document View Transitions: the card screenshot morphs into the case-study
-   image, everything else crossfades. Browsers without support get today's hard cut. */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-group(*) {
-  animation-duration: var(--dur-3);
-  animation-timing-function: var(--ease-inout);
-}
-
-::view-transition-old(root) {
-  animation: vt-out 180ms var(--ease-quick) both;
-}
-
+/* ---- Theme crossfade ----
+   same-document View Transition used by the theme toggle only (no page-to-page
+   transitions: they froze the old page's images while the next page loaded) */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: vt-in 320ms var(--ease-out) both;
-}
-
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
-
-/* the shared screenshot is a clean geometry move, not a double exposure */
-::view-transition-image-pair(shot-delmain),
-::view-transition-image-pair(shot-simply),
-::view-transition-image-pair(shot-echo),
-::view-transition-image-pair(shot-portal),
-::view-transition-image-pair(shot-torise),
-::view-transition-image-pair(shot-outlier) {
-  isolation: auto;
-}
-
-::view-transition-old(shot-delmain), ::view-transition-new(shot-delmain),
-::view-transition-old(shot-simply), ::view-transition-new(shot-simply),
-::view-transition-old(shot-echo), ::view-transition-new(shot-echo),
-::view-transition-old(shot-portal), ::view-transition-new(shot-portal),
-::view-transition-old(shot-torise), ::view-transition-new(shot-torise),
-::view-transition-old(shot-outlier), ::view-transition-new(shot-outlier) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-inout);
 }
 
 /* the toggle stays pinned while the page underneath crossfades */
 #theme-toggle {
   view-transition-name: theme-toggle;
 }
-
-/* the new page is snapshotted before the observer runs: keep reveals opaque during capture */
-:root:active-view-transition .scroll-reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-/* the onboarding portal ships a dark/light pair; only the visible twin carries the shared
-   name (two elements with the same name would cancel the transition) */
-.vt-portal.theme-dark-only,
-.vt-portal.case-img--dark { view-transition-name: shot-portal; }
-:root[data-theme="light"] .vt-portal.theme-dark-only,
-:root[data-theme="light"] .vt-portal.case-img--dark { view-transition-name: none; }
-:root[data-theme="light"] .vt-portal.theme-light-only,
-:root[data-theme="light"] .vt-portal.case-img--light { view-transition-name: shot-portal; }
 
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
