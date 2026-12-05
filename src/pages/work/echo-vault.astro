@@ -24,33 +24,33 @@ import CaseNext from "../../components/CaseNext.astro";
     <div class="case-body">
       <h2>Context</h2>
       <p>
-        One-day hackathon by Lab10 in Bogotá. Challenge "The black box": an account service with no documentation and a budget of 8,000 requests. Build an exact replica, same responses and same errors, graded against 100 hidden tests.
+        One-day hackathon by Lab10. Challenge "The black box": an undocumented account service and a budget of 8,000 requests. Build an exact replica, same responses and same errors, graded against 100 hidden tests.
       </p>
 
       <h2>My approach</h2>
       <p>
-        Every request went through one script that logged it with the hypothesis it was testing. That log became the spec, the test suite and the record of what I tried. The replica is a plain state machine in Python, no AI at runtime, so every answer is exact and repeatable.
+        Every request went through one script that logged it with the hypothesis it was testing. That log became the spec and the test suite. The replica is a plain state machine in Python, no AI at runtime, so every answer is exact and repeatable.
       </p>
 
       <h2>When my own tests were wrong</h2>
       <p>
-        First validation run: 64/100, while my local tests passed at 100%. They replayed my own experiments, so they shared the replica's blind spots. Targeted tests for money flows and edge cases took it to 79, then 89, then 95 in the final official run. When the organizers changed the service mid-competition, the new version was deployed within ten minutes.
+        First validation run: 64/100, while my local tests passed at 100% because they replayed my own experiments. Targeted tests for money flows and edge cases took it to 79, 89, then 95 in the final run. When the organizers changed the service mid-competition, the fix was deployed within ten minutes.
       </p>
 
       <h2>Safety over score</h2>
       <p>
-        One command could shut down the service for every team; I blocked it and never explored it, even if that cost points. The service also returned a hidden note asking the reader to call an internal endpoint, a prompt injection. I replicated the note as data and never followed it.
+        One command could shut down the service for every team; I blocked it and never explored it, even if that cost points. A hidden note asked the reader to call an internal endpoint, a prompt injection; I replicated it as data and never followed it.
       </p>
 
       <h2>Results</h2>
       <ul>
         <li>95/100 on the hidden test set</li>
         <li>4,387 of 8,000 requests used</li>
-        <li>A model given only my spec, no tools, rebuilt the service and matched 99.97% of logged requests</li>
+        <li>A model given only my spec, no tools, matched 99.97% of logged requests</li>
         <li>Under $0.10 in AI costs</li>
       </ul>
       <p>
-        <em>Built with Claude Code as my coding agent; I planned the experiments and approved every batch of requests before it reached the shared service.</em>
+        <em>Built with Claude Code as my coding agent; I planned the experiments and approved every batch of requests.</em>
       </p>
     </div>
 
