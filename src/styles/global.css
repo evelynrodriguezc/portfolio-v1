@@ -108,13 +108,19 @@ section,
 /* the shared screenshot is a clean geometry move, not a double exposure */
 ::view-transition-image-pair(shot-delmain),
 ::view-transition-image-pair(shot-simply),
-::view-transition-image-pair(shot-echo) {
+::view-transition-image-pair(shot-echo),
+::view-transition-image-pair(shot-portal),
+::view-transition-image-pair(shot-torise),
+::view-transition-image-pair(shot-outlier) {
   isolation: auto;
 }
 
 ::view-transition-old(shot-delmain), ::view-transition-new(shot-delmain),
 ::view-transition-old(shot-simply), ::view-transition-new(shot-simply),
-::view-transition-old(shot-echo), ::view-transition-new(shot-echo) {
+::view-transition-old(shot-echo), ::view-transition-new(shot-echo),
+::view-transition-old(shot-portal), ::view-transition-new(shot-portal),
+::view-transition-old(shot-torise), ::view-transition-new(shot-torise),
+::view-transition-old(shot-outlier), ::view-transition-new(shot-outlier) {
   animation: none;
   mix-blend-mode: normal;
 }
@@ -131,13 +137,14 @@ section,
   transition: none;
 }
 
-/* Echo Vault ships a dark/light pair; only the visible twin carries the shared name */
-.theme-dark-only,
-.case-img--dark { view-transition-name: shot-echo; }
-:root[data-theme="light"] .theme-dark-only,
-:root[data-theme="light"] .case-img--dark { view-transition-name: none; }
-:root[data-theme="light"] .theme-light-only,
-:root[data-theme="light"] .case-img--light { view-transition-name: shot-echo; }
+/* the onboarding portal ships a dark/light pair; only the visible twin carries the shared
+   name (two elements with the same name would cancel the transition) */
+.vt-portal.theme-dark-only,
+.vt-portal.case-img--dark { view-transition-name: shot-portal; }
+:root[data-theme="light"] .vt-portal.theme-dark-only,
+:root[data-theme="light"] .vt-portal.case-img--dark { view-transition-name: none; }
+:root[data-theme="light"] .vt-portal.theme-light-only,
+:root[data-theme="light"] .vt-portal.case-img--light { view-transition-name: shot-portal; }
 
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -2349,4 +2356,16 @@ button.hero-cta-primary {
 @media (max-width: 680px) {
   .lightbox { padding: 12px; }
   .lightbox-img { max-height: calc(100vh - 24px - 52px); }
+}
+
+/* the lightbox backdrop is dark in both themes, so its close button is always light */
+.lightbox .cv-modal-close {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.lightbox .cv-modal-close:hover {
+  border-color: #fff;
+  color: #fff;
 }
