@@ -1,0 +1,44 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import CaseNext from "../../components/CaseNext.astro";
+---
+
+<MainLayout
+  title="Onboarding portal case study — Evelyn R."
+  description="A Microsoft 365 onboarding and offboarding portal for an IT services provider: one form, n8n workflows against the Graph API, eleven tenants."
+>
+
+  <article class="case-study">
+    <a href="/#work" class="case-back-float" aria-label="Back to work">←</a>
+    <a href="/#work" class="case-back"><span class="arrow arrow-back">←</span> Back to work</a>
+
+    <p class="eyebrow reveal"><span class="reveal-item">Case study — IT services provider</span></p>
+    <h1 class="reveal"><span class="reveal-item" style="--reveal-delay: 0.07s">One form to onboard a user across eleven Microsoft 365 tenants</span></h1>
+    <p class="case-meta reveal"><span class="reveal-item" style="--reveal-delay: 0.14s">AI &amp; Automation Engineer · n8n · Microsoft Graph API · Microsoft 365</span></p>
+
+    <!-- shared element: the home card's screenshot morphs into this one. Example data, no client names. -->
+    <img src="/onboarding-portal.webp" alt="Admin console of the onboarding portal, with example data" class="case-img" width="1400" height="875" loading="lazy" style="view-transition-name: shot-portal" />
+
+    <div class="case-body">
+      <h2>Context</h2>
+      <p>
+        A managed services provider onboards and offboards employees for its clients: Microsoft 365 account, licenses, groups, mailbox settings. Eleven tenants, around a thousand users, and every request handled by hand by a technician.
+      </p>
+
+      <h2>What I built</h2>
+      <p>
+        A portal where the client submits one form and an n8n workflow runs the steps against the Microsoft Graph API: create or disable the user, assign licenses, add to groups, log every step. An admin console shows what ran, what failed and what needs a re-run, with scheduled runs and offboarding that frees paid seats.
+      </p>
+
+      <h2>Outcome</h2>
+      <p>
+        I took the project over mid-build, stabilized the workflows and launched it across all eleven tenants. The screens shown here use example data; client names are not real.
+      </p>
+    </div>
+
+    <a href="/#contact" class="case-cta">Work with me <span class="arrow"><svg class="arrow-svg" viewBox="0 0 20 12" width="18" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line class="arrow-shaft" x1="2" y1="6" x2="17" y2="6" /><path class="arrow-head" d="M12 1.5 17 6l-5 4.5" /></svg></span></a>
+
+    <CaseNext href="/work/delmain" title="Jackson Family Dental" thumb={{ src: "/delmain1.webp", width: 1400, height: 875 }} vt="shot-delmain" />
+  </article>
+
+</MainLayout>
