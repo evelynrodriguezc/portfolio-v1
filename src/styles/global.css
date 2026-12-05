@@ -839,7 +839,7 @@ section {
     width: 180%;
     max-width: none;
     height: auto;
-    left: -72%;
+    left: -75%;
     top: -28%;
     animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
@@ -1852,7 +1852,7 @@ button.hero-cta-primary {
   width: 180%;
   max-width: none;
   height: auto;
-  left: -72%;
+  left: -75%;
   top: -28%;
   animation: avatar-float 5s ease-in-out infinite alternate;
 }
