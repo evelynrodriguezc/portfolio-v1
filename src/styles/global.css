@@ -2352,19 +2352,10 @@ button.hero-cta-primary {
   pointer-events: none;
 }
 
+/* the big desktop figure does not blink: only the portrait discs do */
 @media (min-width: 681px) {
   .hero-avatar .avatar-blink {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-width: 681px) {
-  .hero-avatar .avatar-blink {
-    animation: avatar-float 7s ease-in-out infinite alternate, blink 5.2s steps(1, end) infinite;
+    display: none;
   }
 }
 
