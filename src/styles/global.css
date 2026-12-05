@@ -738,22 +738,25 @@ section {
     grid-column: 1; /* pin text flow to the left column so auto-placement can't drift */
   }
 
+  /* she stands ON the hero's bottom rule. The text block is vertically centred, so the
+     grid never reaches the border; she is anchored to #hero's bottom edge instead and
+     centred inside the right (40%) column by arithmetic on the same values the grid uses */
   .hero-avatar {
-    grid-column: 2;
-    grid-row: 2 / 7; /* spans h1, sub, actions, links, proof rows */
-    align-self: start; /* top edge lines up with the top of the headline */
-    justify-self: center;
-    position: relative; /* anchors the contact-shadow pseudo-element */
+    --avatar-w: min(clamp(210px, 26vw, 340px), calc((100svh - 270px) * 0.596));
+    --col-w: calc((100% - clamp(24px, 4vw, 56px)) * 0.4);
+    position: absolute;
+    bottom: 0; /* padding-box edge = top of the 1px bottom border: her soles sit on the line */
+    right: calc((var(--col-w) - var(--avatar-w)) / 2);
+    width: var(--avatar-w);
     isolation: isolate; /* own stacking context so the shadow's z-index: -1 stays behind the img only */
+    transform-origin: 50% 100%; /* the landing squash pivots on her feet */
   }
 
   .hero-avatar img {
     display: block;
-    /* second min() term is the short-viewport height budget converted to a width
-       (× the image's 800/1342 ratio). A plain max-height would squash the image:
-       with an explicit width set, the browser clamps height WITHOUT recomputing
-       width, distorting the figure. Sizing width-only keeps the ratio intact. */
-    width: min(clamp(210px, 26vw, 340px), calc((100svh - 270px) * 0.596));
+    /* sized width-only (height auto) so the ratio never distorts; the min() second
+       term is the short-viewport height budget converted to a width */
+    width: 100%;
     height: auto;
   }
 }
@@ -859,26 +862,37 @@ section {
    mobile peek's scroll-away fade (animations outrank class declarations), and the
    float would fight the peek's static transform — so all three stay ≥681px */
 @media (prefers-reduced-motion: no-preference) and (min-width: 681px) {
-  /* fade lives on the wrapper, float on the img: two transforms can't share one element */
+  /* she drops a few px onto the rule and settles (squash ≤2%), then stays still:
+     standing, not floating. The shadow spreads at the moment of contact. */
   .hero-avatar {
     opacity: 0;
-    animation: avatar-in var(--dur-4) var(--ease-out) 0.28s forwards; /* lands with the sub-headline step */
+    animation: avatar-land 700ms var(--ease-out) 0.28s forwards;
   }
 
-  .hero-avatar img {
-    animation: avatar-float 7s ease-in-out infinite alternate;
-  }
-
-  /* same clock as the float but inverted: avatar up = shadow smaller and fainter */
   .hero-avatar::after {
-    animation: shadow-float 7s ease-in-out infinite alternate;
+    animation: shadow-land 700ms var(--ease-out) 0.28s both;
   }
 }
 
-/* a small rise alongside the fade so she arrives the way the text does */
+/* mobile entrance (portrait disc): a small rise alongside the fade */
 @keyframes avatar-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes avatar-land {
+  0%   { opacity: 0; transform: translateY(-14px); }
+  55%  { opacity: 1; transform: translateY(0) scale(1, 1); }
+  72%  { transform: translateY(0) scale(1.02, 0.98); }
+  88%  { transform: translateY(0) scale(0.995, 1.005); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes shadow-land {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.7); }
+  55%  { opacity: 1; transform: translateX(-50%) scale(1); }
+  72%  { transform: translateX(-50%) scale(1.06); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 
 /* gentle 5px lift: any higher and the fixed shadow reads as hovering */
