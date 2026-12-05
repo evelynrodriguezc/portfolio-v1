@@ -818,7 +818,7 @@ section {
     margin: 20px 0 24px; /* top margin = room for the head above the rim */
     position: relative;
     isolation: isolate;
-    clip-path: path('M -40 -40 H 136 V 48 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* a round head rising over a round disc: overflow allowed only above the equator */
+    clip-path: circle(48px at 48px 48px); /* plain profile circle: nothing overflows */
   }
 
   .hero-avatar::before {
@@ -840,7 +840,7 @@ section {
     max-width: none;
     height: auto;
     left: -75%;
-    top: -28%;
+    top: -20%;
     animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
@@ -1802,7 +1802,6 @@ button.hero-cta-primary {
   gap: var(--space-m);
   margin-top: 8px;
   margin-bottom: var(--space-m);
-  padding-left: 34px; /* room for the hand that overhangs the disc's left edge */
 }
 
 /* footer CTA heading matches hero scale so the page ends as strong as it opens */
@@ -1833,7 +1832,7 @@ button.hero-cta-primary {
   height: 96px;
   position: relative;
   isolation: isolate;
-  clip-path: path('M -40 -40 H 136 V 48 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* a round head rising over a round disc: overflow allowed only above the equator */
+  clip-path: circle(48px at 48px 48px); /* plain profile circle: nothing overflows */
 }
 
 .contact-avatar::before {
@@ -1853,17 +1852,13 @@ button.hero-cta-primary {
   max-width: none;
   height: auto;
   left: -75%;
-  top: -28%;
+  top: -20%;
   animation: avatar-float 5s ease-in-out infinite alternate;
 }
 
 @media (max-width: 800px) {
   .contact-avatar {
     display: none;
-  }
-
-  .contact-head {
-    padding-left: 0;
   }
 }
 .contact-links-row {
