@@ -201,14 +201,14 @@ button {
   transform: none;
 }
 
-/* ---- Arrow nudge ---- */
+/* ---- Arrows ----
+   → is an inline SVG whose shaft grows and head advances on hover (the "stretch").
+   ↗ is two stacked glyphs: the first exits top-right as its twin enters from
+   bottom-left (the "swap"). ↓ ← ↑ stay as text with a small nudge. */
 .arrow {
   display: inline-block; /* inline elements can't be transformed, inline-block can */
+  vertical-align: -0.05em;
   transition: transform var(--dur-2) var(--ease-out);
-}
-
-a:hover .arrow {
-  transform: translateX(3px);
 }
 
 a:hover .arrow-down {
@@ -219,8 +219,63 @@ a:hover .arrow-up {
   transform: translateY(-3px);
 }
 
-a:hover .arrow-out {
-  transform: translate(2px, -2px); /* ↗ moves along its own diagonal */
+a:hover .arrow-back {
+  transform: translateX(-3px);
+}
+
+.arrow-svg {
+  display: block;
+  overflow: visible;
+}
+
+.arrow-shaft {
+  transform-origin: 2px 6px;
+  transform: scaleX(0.55);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.arrow-head {
+  transform: translateX(-5px);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+a:hover .arrow-shaft,
+button:hover .arrow-shaft,
+.showcase-card:hover .arrow-shaft {
+  transform: scaleX(1);
+}
+
+a:hover .arrow-head,
+button:hover .arrow-head,
+.showcase-card:hover .arrow-head {
+  transform: translateX(0);
+}
+
+.arrow-out {
+  position: relative;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.arrow-glyph {
+  display: block;
+  transition: transform var(--dur-2) cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.arrow-glyph--in {
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%, 100%);
+}
+
+a:hover .arrow-out .arrow-glyph,
+.showcase-card:hover .arrow-out .arrow-glyph {
+  transform: translate(100%, -100%);
+}
+
+a:hover .arrow-out .arrow-glyph--in,
+.showcase-card:hover .arrow-out .arrow-glyph--in {
+  transform: none;
 }
 
 /* "Get in touch" arrow drifts right and back every few seconds to invite the click;
@@ -237,7 +292,6 @@ a:hover .arrow-out {
 
 [data-form-open]:hover .arrow {
   animation: none;
-  transform: translateX(4px);
 }
 
 /* ---- Theme toggle ---- */
@@ -1054,10 +1108,84 @@ section {
   margin-bottom: 0.4em;
 }
 
+/* ---- Next case study ----
+   closes every case page with a link to the next one (a ring), so the reader never
+   dead-ends. The thumbnail carries the next page's view-transition-name, so it morphs
+   into that page's hero image exactly like the home cards do. */
+.case-next {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: var(--space-l);
+  align-items: center;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.case-next-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2xs);
+}
+
+.case-next-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color var(--dur-1) var(--ease-quick);
+}
+
+.case-next:hover .case-next-title {
+  color: var(--accent);
+}
+
+.case-next-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--border-light);
+}
+
+.case-next-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.case-next--no-thumb {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 680px) {
+  .case-next {
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+  }
+
+  .case-next-thumb {
+    max-width: 240px;
+  }
+}
+
 /* same pill as the hero CTA so the site feels like one system */
 .case-cta {
   display: inline-flex;
   align-items: center;
+  gap: 8px; /* flex drops the whitespace before the arrow; the gap puts it back */
   padding: 12px 26px;
   border-radius: 6px;
   background: var(--accent);
@@ -1128,7 +1256,7 @@ section {
   object-position: top;
   display: block;
   transform-origin: top;
-  transition: transform var(--dur-4) var(--ease-out), opacity var(--dur-3) var(--ease-out);
+  transition: transform var(--dur-4) var(--ease-out), opacity var(--dur-3) var(--ease-out), filter var(--dur-4) var(--ease-out);
 }
 
 /* screenshots dissolve into their frames instead of popping in (JS adds .is-loaded) */
@@ -1682,6 +1810,54 @@ button.hero-cta-primary {
   color: var(--text-muted);
   margin-bottom: var(--space-m);
 }
+
+/* the character closes the page the way she opens it: same portrait disc as the mobile
+   hero (head over the rim, hand over the edge), sitting in the otherwise empty margin
+   column under "04 CONTACT". Desktop only; on phones the hero portrait already did this. */
+#contact .section-side {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.contact-avatar {
+  grid-column: 1 / -1;
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-top: var(--space-m);
+  position: relative;
+  isolation: isolate;
+  clip-path: path('M -30 -40 H 126 V 48 H 0 V 66 H -30 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z');
+}
+
+.contact-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  z-index: -1;
+}
+
+.contact-avatar img {
+  display: block;
+  position: absolute;
+  width: 160%;
+  max-width: none;
+  height: auto;
+  left: -58%;
+  top: -27%;
+  animation: avatar-float 5s ease-in-out infinite alternate;
+}
+
+@media (max-width: 800px) {
+  .contact-avatar {
+    display: none;
+  }
+}
 .contact-links-row {
   display: flex;
   gap: 8px;
@@ -2021,16 +2197,46 @@ button.hero-cta-primary {
   margin-bottom: var(--space-xs);
 }
 
+/* the rules draw themselves left to right as the list enters the viewport, one row
+   after another; the list already carries .scroll-reveal, so .is-visible is the trigger */
 .more-work ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid var(--border);
+  position: relative;
 }
 
+.more-work ul::before,
+.more-work li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left;
+  transition: transform var(--dur-4) var(--ease-out) calc(var(--i, 0) * 70ms),
+              background var(--dur-1) var(--ease-quick);
+}
+
+.more-work ul::before { top: 0; }
+
 .more-work li {
-  border-bottom: 1px solid var(--border);
-  transition: border-color var(--dur-1) var(--ease-quick);
+  position: relative;
+}
+
+.more-work li::after { bottom: 0; }
+
+.more-work li:nth-child(1) { --i: 1; }
+.more-work li:nth-child(2) { --i: 2; }
+.more-work li:nth-child(3) { --i: 3; }
+.more-work li:nth-child(4) { --i: 4; }
+.more-work li:nth-child(5) { --i: 5; }
+.more-work li:nth-child(6) { --i: 6; }
+
+.js .more-work.scroll-reveal:not(.is-visible) ul::before,
+.js .more-work.scroll-reveal:not(.is-visible) li::after {
+  transform: scaleX(0);
 }
 
 .more-work a,
@@ -2084,23 +2290,23 @@ button.hero-cta-primary {
     background: color-mix(in srgb, var(--surface) 94%, var(--text));
   }
 
-  /* the screenshot eases outward a hair inside its frame */
+  /* screenshots rest slightly desaturated so the raw client palettes don't fight the
+     page; the card you point at comes back to full color and eases outward a hair.
+     Filter only (never opacity: the theme-paired images rely on opacity). Touch
+     devices never see the grey state: this whole block is pointer-only. */
+  .showcase-media img {
+    filter: grayscale(0.7) brightness(0.95);
+  }
+
   .showcase-card:hover .showcase-media img {
+    filter: none;
     transform: scale(1.025);
   }
 
-  /* the whole card answers: link color and arrow move with the lift */
-  .showcase-card:hover .showcase-link {
+  /* the whole card answers: the primary link colors up with the lift (not the dim one) */
+  .showcase-card:hover .showcase-link:not(.showcase-link--dim) {
     color: var(--brand-dark);
     border-color: var(--brand-dark);
-  }
-
-  .showcase-card:hover .showcase-link .arrow {
-    transform: translateX(3px);
-  }
-
-  .showcase-card:hover .showcase-link .arrow-out {
-    transform: translate(2px, -2px);
   }
 
   .hero-cta-primary:hover,
@@ -2113,8 +2319,8 @@ button.hero-cta-primary {
     transform: translateY(-2px) scale(1.08);
   }
 
-  .more-work li:has(a:hover) {
-    border-bottom-color: var(--border-strong);
+  .more-work li:has(a:hover)::after {
+    background: var(--border-strong);
   }
 
   .more-work a:hover .more-work-name {
