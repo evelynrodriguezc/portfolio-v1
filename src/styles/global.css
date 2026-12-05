@@ -818,7 +818,7 @@ section {
     margin: 20px 0 24px; /* top margin = room for the head above the rim */
     position: relative;
     isolation: isolate;
-    clip-path: path('M -40 -40 H 126 V 48 H 0 V 70 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* head above the rim, hand past the left edge; the arm stays inside the disc */
+    clip-path: path('M -40 -40 H 136 V 48 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* a round head rising over a round disc: overflow allowed only above the equator */
   }
 
   .hero-avatar::before {
@@ -831,16 +831,16 @@ section {
     z-index: -1;
   }
 
-  /* face sits at ~(67%, 22%) of the 800x1326 source; at 140% and this offset the face
+  /* face sits at ~(67%, 22%) of the 800x1326 source; at 180% and this offset the face
      lands just above the disc's center, the hand at its equator */
   .hero-avatar img {
     display: block;
     position: absolute;
-    width: 140%;
+    width: 180%;
     max-width: none;
     height: auto;
-    left: -31%;
-    top: -22%;
+    left: -72%;
+    top: -28%;
     animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
@@ -1833,7 +1833,7 @@ button.hero-cta-primary {
   height: 96px;
   position: relative;
   isolation: isolate;
-  clip-path: path('M -40 -40 H 126 V 48 H 0 V 70 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* head above the rim, hand past the left edge; the arm stays inside the disc */
+  clip-path: path('M -40 -40 H 136 V 48 H -40 Z M 48 0 A 48 48 0 1 1 48 96 A 48 48 0 1 1 48 0 Z'); /* a round head rising over a round disc: overflow allowed only above the equator */
 }
 
 .contact-avatar::before {
@@ -1849,11 +1849,11 @@ button.hero-cta-primary {
 .contact-avatar img {
   display: block;
   position: absolute;
-  width: 140%;
+  width: 180%;
   max-width: none;
   height: auto;
-  left: -31%;
-  top: -22%;
+  left: -72%;
+  top: -28%;
   animation: avatar-float 5s ease-in-out infinite alternate;
 }
 
