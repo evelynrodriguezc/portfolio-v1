@@ -419,13 +419,12 @@ section {
   padding-top: 0;
 }
 
-/* regular weight at display size: a second voice next to the bold uppercase headline */
 .interstitial p {
-  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem); /* just under the hero h1 (3.3rem): speaks, doesn't shout */
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  max-width: 30ch;
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 38ch;
   margin-left: auto;
   text-align: right;
   text-wrap: balance;
@@ -752,20 +751,33 @@ section {
    column under 680px; .hero-top takes order -2, she takes -1). The one thing a
    phone visitor will remember, for ~175px of height. */
 @media (max-width: 680px) {
+  /* circular portrait crop: the full figure at phone size floated like a sticker;
+     head and shoulders in a 96px circle read as a profile photo */
   .hero-avatar {
     order: -1;
     display: block;
-    width: 104px;
+    width: 96px;
+    height: 96px;
     align-self: center;
     margin-bottom: 24px;
     position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
     isolation: isolate;
   }
 
+  /* face sits at ~(67%, 22%) of the 800x1326 source; scale to 160% and offset so it
+     lands in the circle's center with the sweater's collar along the bottom edge */
   .hero-avatar img {
     display: block;
-    width: 100%;
+    position: absolute;
+    width: 160%;
+    max-width: none;
     height: auto;
+    left: -58%;
+    top: -8%;
   }
 
   /* the ground shadow is tuned for the desktop size; skip it here */
@@ -1287,7 +1299,7 @@ section {
 /* about text sized up to a "statement": brighter and bigger than body copy, reads as a quote */
 .about-text {
   font-size: var(--step-2);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: var(--text);
