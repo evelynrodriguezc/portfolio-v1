@@ -815,7 +815,7 @@ section {
     width: 96px;
     height: 96px;
     align-self: center;
-    margin: 20px 0 24px; /* top margin = room for the head above the rim */
+    margin: 0 0 20px; /* the circle needs no headroom; the name bar above sets the gap */
     position: relative;
     isolation: isolate;
     border-radius: 50%;
@@ -2050,7 +2050,7 @@ button.hero-cta-primary {
     align-items: center;
     gap: 6px;
     padding-right: 0;
-    margin-bottom: 40px; /* fixed gap replaces the fluid clamp: steadier rhythm at phone sizes */
+    margin-bottom: 20px; /* tight to the portrait below */
   }
 
   .hero-status {
