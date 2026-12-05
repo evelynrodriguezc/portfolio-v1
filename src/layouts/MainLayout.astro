@@ -69,17 +69,14 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
       <slot />
     </main>
 
-    <!-- lightbox for case-study images: click to open, click/zoom button to toggle 1:1, Esc to close -->
+    <!-- lightbox for case-study images: click to open full-screen (2x asset), click anywhere or Esc to close -->
     <div id="lightbox" class="lightbox" hidden>
       <div class="lightbox-backdrop" data-lightbox-close></div>
       <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Image preview">
         <div class="lightbox-actions">
-          <button type="button" class="lightbox-zoom" data-lightbox-zoom aria-pressed="false">Zoom in</button>
           <button type="button" class="cv-modal-close" data-lightbox-close aria-label="Close">✕</button>
         </div>
-        <div class="lightbox-scroll" data-lightbox-scroll>
-          <img class="lightbox-img" alt="" data-lightbox-img />
-        </div>
+        <img class="lightbox-img" alt="" data-lightbox-img data-lightbox-close />
       </div>
     </div>
     <Analytics />
@@ -102,30 +99,16 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
         else apply();
       });
 
-      // lightbox: every .case-img opens full-screen; a second click (or the button) toggles 1:1 zoom
+      // lightbox: every .case-img opens full-screen, using its data-full (2x) asset when present
       const lightbox = document.getElementById('lightbox');
       const lbImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
-      const lbScroll = lightbox?.querySelector<HTMLElement>('[data-lightbox-scroll]');
-      const lbZoom = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-zoom]');
       let lbOpener: HTMLElement | null = null;
-      const setZoom = (on: boolean, focusX = 0.5, focusY = 0.5) => {
-        if (!lightbox || !lbScroll || !lbZoom) return;
-        lightbox.classList.toggle('is-zoomed', on);
-        lbZoom.textContent = on ? 'Zoom out' : 'Zoom in';
-        lbZoom.setAttribute('aria-pressed', String(on));
-        if (on) {
-          // scroll so the point that was clicked stays under the pointer
-          lbScroll.scrollLeft = focusX * lbScroll.scrollWidth - lbScroll.clientWidth / 2;
-          lbScroll.scrollTop = focusY * lbScroll.scrollHeight - lbScroll.clientHeight / 2;
-        }
-      };
       const openLightbox = (src: HTMLImageElement) => {
         if (!lightbox || !lbImg) return;
         lbOpener = src;
-        lbImg.src = src.currentSrc || src.src;
+        lbImg.src = src.dataset.full || src.currentSrc || src.src;
         lbImg.alt = src.alt;
         lightbox.removeAttribute('hidden');
-        setZoom(false);
         document.body.style.overflow = 'hidden';
         document.body.classList.add('modal-open');
         lightbox.querySelector<HTMLElement>('.cv-modal-close')?.focus();
@@ -145,11 +128,6 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
         img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); } });
       });
       lightbox?.querySelectorAll('[data-lightbox-close]').forEach((el) => el.addEventListener('click', closeLightbox));
-      lbZoom?.addEventListener('click', () => setZoom(!lightbox!.classList.contains('is-zoomed')));
-      lbImg?.addEventListener('click', (e) => {
-        const r = lbImg.getBoundingClientRect();
-        setZoom(!lightbox!.classList.contains('is-zoomed'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-      });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
       // screenshots fade in once they've actually loaded (CSS hides img:not(.is-loaded))
