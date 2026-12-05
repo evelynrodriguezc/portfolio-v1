@@ -68,6 +68,20 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
     <main>
       <slot />
     </main>
+
+    <!-- lightbox for case-study images: click to open, click/zoom button to toggle 1:1, Esc to close -->
+    <div id="lightbox" class="lightbox" hidden>
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Image preview">
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-zoom" data-lightbox-zoom aria-pressed="false">Zoom in</button>
+          <button type="button" class="cv-modal-close" data-lightbox-close aria-label="Close">✕</button>
+        </div>
+        <div class="lightbox-scroll" data-lightbox-scroll>
+          <img class="lightbox-img" alt="" data-lightbox-img />
+        </div>
+      </div>
+    </div>
     <Analytics />
     <script>
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,6 +101,56 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
         if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
         else apply();
       });
+
+      // lightbox: every .case-img opens full-screen; a second click (or the button) toggles 1:1 zoom
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+      const lbScroll = lightbox?.querySelector<HTMLElement>('[data-lightbox-scroll]');
+      const lbZoom = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-zoom]');
+      let lbOpener: HTMLElement | null = null;
+      const setZoom = (on: boolean, focusX = 0.5, focusY = 0.5) => {
+        if (!lightbox || !lbScroll || !lbZoom) return;
+        lightbox.classList.toggle('is-zoomed', on);
+        lbZoom.textContent = on ? 'Zoom out' : 'Zoom in';
+        lbZoom.setAttribute('aria-pressed', String(on));
+        if (on) {
+          // scroll so the point that was clicked stays under the pointer
+          lbScroll.scrollLeft = focusX * lbScroll.scrollWidth - lbScroll.clientWidth / 2;
+          lbScroll.scrollTop = focusY * lbScroll.scrollHeight - lbScroll.clientHeight / 2;
+        }
+      };
+      const openLightbox = (src: HTMLImageElement) => {
+        if (!lightbox || !lbImg) return;
+        lbOpener = src;
+        lbImg.src = src.currentSrc || src.src;
+        lbImg.alt = src.alt;
+        lightbox.removeAttribute('hidden');
+        setZoom(false);
+        document.body.style.overflow = 'hidden';
+        document.body.classList.add('modal-open');
+        lightbox.querySelector<HTMLElement>('.cv-modal-close')?.focus();
+      };
+      const closeLightbox = () => {
+        if (!lightbox || lightbox.hasAttribute('hidden')) return;
+        lightbox.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+        document.body.classList.remove('modal-open');
+        lbOpener?.focus();
+      };
+      document.querySelectorAll<HTMLImageElement>('.case-img').forEach((img) => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `${img.alt || 'Image'} (open larger)`);
+        img.addEventListener('click', () => openLightbox(img));
+        img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); } });
+      });
+      lightbox?.querySelectorAll('[data-lightbox-close]').forEach((el) => el.addEventListener('click', closeLightbox));
+      lbZoom?.addEventListener('click', () => setZoom(!lightbox!.classList.contains('is-zoomed')));
+      lbImg?.addEventListener('click', (e) => {
+        const r = lbImg.getBoundingClientRect();
+        setZoom(!lightbox!.classList.contains('is-zoomed'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
       // screenshots fade in once they've actually loaded (CSS hides img:not(.is-loaded))
       document.querySelectorAll<HTMLImageElement>('.showcase-media img, .case-img').forEach((img) => {

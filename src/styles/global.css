@@ -2295,3 +2295,103 @@ button.hero-cta-primary {
 .contact-avatar .avatar-blink {
   animation: blink 5.2s steps(1, end) infinite;
 }
+
+/* ---- Lightbox (case-study images) ----
+   same surfaces and buttons as the CV modal. Fit-to-screen by default; .is-zoomed shows
+   the image at its natural size inside a scrollable panel. */
+.case-img {
+  cursor: zoom-in;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  animation: cv-fade var(--dur-2) var(--ease-quick);
+}
+
+.lightbox-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1400px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cv-in var(--dur-3) var(--ease-out);
+}
+
+.lightbox-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-zoom {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-quick), color var(--dur-1) var(--ease-quick);
+}
+
+.lightbox-zoom:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.lightbox-scroll {
+  overflow: auto;
+  max-height: calc(100vh - 48px - 52px); /* viewport minus padding and the action row */
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 48px - 52px);
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+/* 1:1: the image keeps its natural size and the panel scrolls; alignment switches to
+   flex-start so the scroll origin is the top-left corner */
+.lightbox.is-zoomed .lightbox-scroll {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.lightbox.is-zoomed .lightbox-img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+@media (max-width: 680px) {
+  .lightbox { padding: 12px; }
+  .lightbox-scroll, .lightbox-img { max-height: calc(100vh - 24px - 52px); }
+}
