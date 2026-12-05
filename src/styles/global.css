@@ -831,16 +831,16 @@ section {
     z-index: -1;
   }
 
-  /* face sits at ~(67%, 22%) of the 800x1326 source; at 180% and this offset the face
+  /* face sits at ~(67%, 22%) of the 800x1326 source; at 150% and this offset the face
      lands just above the disc's center, the hand at its equator */
   .hero-avatar img {
     display: block;
     position: absolute;
-    width: 180%;
+    width: 150%;
     max-width: none;
     height: auto;
-    left: -75%;
-    top: -20%;
+    left: -56%;
+    top: 2%;
     animation: avatar-float 5s ease-in-out infinite alternate; /* same gentle bob as desktop */
   }
 
@@ -1848,11 +1848,11 @@ button.hero-cta-primary {
 .contact-avatar img {
   display: block;
   position: absolute;
-  width: 180%;
+  width: 150%;
   max-width: none;
   height: auto;
-  left: -75%;
-  top: -20%;
+  left: -56%;
+  top: 2%;
   animation: avatar-float 5s ease-in-out infinite alternate;
 }
 
