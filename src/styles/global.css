@@ -955,7 +955,8 @@ section {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text);
-  margin-bottom: 48px;
+  width: fit-content;
+  margin-top: 40px; /* sits under the CTA at the end of the case study */
   border-bottom: 1px solid transparent;
   transition: color var(--dur-1) var(--ease-quick), border-color var(--dur-1) var(--ease-quick);
 }
@@ -971,8 +972,10 @@ section {
   .case-back { display: none; }
 }
 
+/* phones: the floating ← stays at the top, "Back to work" waits at the end */
 @media (max-width: 680px) {
-  .case-back-float { display: none; }
+  .case-back { display: flex; }
+  .case-study { padding-top: 48px; } /* clears the fixed ← and theme toggle */
 }
 
 /* fixed back button, mirrors #theme-toggle in the opposite corner */
