@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -85,8 +85,22 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
 
       // theme toggle: the whole page crossfades in one View Transition (images included)
       // instead of every color snapping on one frame and the pictures lagging behind
+      // Each themed screenshot has a twin for the other theme. The hidden twin is lazy
+      // (display:none never loads), so on toggle it would pop in after the crossfade:
+      // that was the glitch. Warm the twins once the page is idle, and decode them
+      // before the transition takes its snapshot.
+      const twins = () => Array.from(document.querySelectorAll<HTMLImageElement>(
+        '.case-img--dark, .case-img--light, .theme-dark-only, .theme-light-only'));
+      const warmTwins = () => twins().forEach((img) => { img.loading = 'eager'; });
+      if ('requestIdleCallback' in window) requestIdleCallback(warmTwins, { timeout: 2500 });
+      else setTimeout(warmTwins, 1500);
+      const decodeTwins = () => Promise.race([
+        Promise.all(twins().map((img) => { img.loading = 'eager'; return img.decode().catch(() => {}); })),
+        new Promise((r) => setTimeout(r, 400)), // never hold the toggle hostage to a slow image
+      ]);
+
       const toggle = document.getElementById('theme-toggle') as HTMLButtonElement;
-      toggle.addEventListener('click', () => {
+      toggle.addEventListener('click', async () => {
         const root = document.documentElement;
         const next = root.dataset.theme === 'light' ? 'dark' : 'light';
         const apply = () => {
@@ -95,8 +109,15 @@ const canonical = new URL(Astro.url.pathname, "https://evelynr.dev").href;
           const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
           if (themeMeta) themeMeta.content = next === 'light' ? '#F1F1F0' : '#121213';
         };
-        if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
-        else apply();
+        await decodeTwins();
+        root.classList.add('theme-switching');
+        const done = () => root.classList.remove('theme-switching');
+        if (document.startViewTransition && !reduceMotion) {
+          document.startViewTransition(apply).finished.finally(done);
+        } else {
+          apply();
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        }
       });
 
       // lightbox: every .case-img opens full-screen, using its data-full (2x) asset when present

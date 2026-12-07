@@ -96,12 +96,21 @@ section,
   view-transition-name: theme-toggle;
 }
 
+/* iPhone notch / Dynamic Island: with viewport-fit=cover the page runs edge to edge,
+   so anything pinned to an edge adds the safe-area inset (0 on every other device) */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
-  padding: 0 24px;
+  padding: 0 max(24px, var(--safe-r)) 0 max(24px, var(--safe-l));
   position: relative;
 }
 
@@ -254,8 +263,8 @@ a:hover .arrow-out .arrow-glyph--in {
 /* ---- Theme toggle ---- */
 #theme-toggle {
   position: fixed; /* stays pinned to the viewport corner while page scrolls */
-  top: 20px;
-  right: 20px;
+  top: calc(20px + var(--safe-t));
+  right: calc(20px + var(--safe-r));
   z-index: 10;
   width: 40px;
   height: 40px;
@@ -305,7 +314,7 @@ main {
   --main-pad-y: 140px;   /* 40px top + 100px bottom; kept in sync so .notfound can fill the viewport */
   max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 0 100px;
+  padding: calc(40px + var(--safe-t)) 0 calc(100px + var(--safe-b));
   position: relative;
   z-index: 1;
 }
@@ -827,6 +836,12 @@ section {
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.18));
 }
 
+/* phones: inside the clipped disc the drop-shadow is invisible, and a filter on the
+   blink layer forces a repaint on every blink (read as "lag" on iPhone) */
+@media (max-width: 680px) {
+  :root[data-theme="light"] .hero-avatar img { filter: none; }
+}
+
 /* contact shadow: soft ellipse under the feet grounds the figure */
 .hero-avatar::after {
   content: '';
@@ -963,8 +978,8 @@ section {
 /* fixed back button, mirrors #theme-toggle in the opposite corner */
 .case-back-float {
   position: fixed;
-  top: 20px;
-  left: 20px;
+  top: calc(20px + var(--safe-t));
+  left: calc(20px + var(--safe-l));
   z-index: 10;
   width: 40px;
   height: 40px;
@@ -1173,6 +1188,13 @@ section {
 .theme-light-only { opacity: 0; }
 :root[data-theme="light"] .theme-dark-only { opacity: 0; }
 :root[data-theme="light"] .theme-light-only { opacity: 1; }
+
+/* while the theme flips, the twins swap instantly underneath the View Transition;
+   their own opacity fade (load fade-in) would otherwise run after it, a double fade */
+.theme-switching .showcase-media img,
+.theme-switching .case-img {
+  transition: none !important;
+}
 
 /* half-width cards stack their content vertically so text never gets squeezed into a narrow column */
 .showcase-info {
@@ -1384,7 +1406,7 @@ body.modal-open #theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(24px + var(--safe-t)) calc(24px + var(--safe-r)) calc(24px + var(--safe-b)) calc(24px + var(--safe-l));
 }
 
 .cv-modal-backdrop {
@@ -1860,12 +1882,12 @@ button.hero-cta-primary {
 
 @media (max-width: 680px) {
   body {
-    padding: 0 20px;
+    padding: 0 max(20px, var(--safe-r)) 0 max(20px, var(--safe-l));
   }
 
   main {
     --main-pad-y: 84px;   /* 28px top + 56px bottom */
-    padding: 28px 0 56px;
+    padding: calc(28px + var(--safe-t)) 0 calc(56px + var(--safe-b));
   }
 
   /* Hero */
@@ -2240,15 +2262,19 @@ button.hero-cta-primary {
    and shows for ~130ms every 5.2s. It inherits the base img's positioning rules
    (".hero-avatar img" / ".contact-avatar img") and repeats the float animation so the
    two layers move as one. Reduced motion kills the animation: the layer stays hidden. */
+/* eyes close fast and open a touch slower, like a real blink; a hard 0→1 cut read
+   as a dropped frame on phones */
 @keyframes blink {
-  0%, 100% { opacity: 0; }
+  0%, 91%, 100% { opacity: 0; }
   92% { opacity: 1; }
-  94.5% { opacity: 0; }
+  94% { opacity: 1; }
+  95.5% { opacity: 0; }
 }
 
 .avatar-blink {
   opacity: 0;
   pointer-events: none;
+  will-change: opacity; /* own compositor layer: toggling it never repaints the base image */
 }
 
 /* the big desktop figure does not blink: only the portrait discs do */
@@ -2260,12 +2286,12 @@ button.hero-cta-primary {
 
 @media (max-width: 680px) {
   .hero-avatar .avatar-blink {
-    animation: blink 5.2s steps(1, end) infinite;
+    animation: blink 5.2s linear infinite;
   }
 }
 
 .contact-avatar .avatar-blink {
-  animation: blink 5.2s steps(1, end) infinite;
+  animation: blink 5.2s linear infinite;
 }
 
 /* ---- Lightbox (case-study images) ----
@@ -2284,7 +2310,7 @@ button.hero-cta-primary {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(24px + var(--safe-t)) calc(24px + var(--safe-r)) calc(24px + var(--safe-b)) calc(24px + var(--safe-l));
 }
 
 .lightbox-backdrop {
@@ -2319,7 +2345,7 @@ button.hero-cta-primary {
 }
 
 @media (max-width: 680px) {
-  .lightbox { padding: 12px; }
+  .lightbox { padding: calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l)); }
   .lightbox-img { max-height: calc(100vh - 24px - 52px); }
 }
 
