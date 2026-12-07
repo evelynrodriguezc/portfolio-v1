@@ -1290,13 +1290,41 @@ section {
   border-color: var(--brand-dark);
 }
 
-/* two links share one row, so a card with a "Live site" link is no taller at the
-   bottom than its neighbour and the tags line up across the row */
+/* "Case study" with "Live site" under it */
 .showcase-links {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* side-by-side cards share their rows through subgrid: image, text, tags, links.
+   Description and tags line up across the pair even when one card has an extra
+   link or a longer text, at any width */
+@media (min-width: 801px) {
+  @supports (grid-template-rows: subgrid) {
+    .showcase-card:not(.showcase-card--wide) {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .showcase-card:not(.showcase-card--wide) .showcase-info {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 16px;
+    }
+    .showcase-card:not(.showcase-card--wide) .showcase-meta {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      justify-items: start;
+      align-items: start;
+      row-gap: 12px;
+      margin-top: 0;
+    }
+  }
 }
 
 .showcase-link--dim {
