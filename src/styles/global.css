@@ -1290,6 +1290,15 @@ section {
   border-color: var(--brand-dark);
 }
 
+/* two links share one row, so a card with a "Live site" link is no taller at the
+   bottom than its neighbour and the tags line up across the row */
+.showcase-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
 .showcase-link--dim {
   display: inline-block;
   font-size: var(--step--1);
