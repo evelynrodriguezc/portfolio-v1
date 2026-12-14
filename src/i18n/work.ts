@@ -38,7 +38,7 @@ export const caseStudies: Record<CaseSlug, Record<Lang, CaseStudyCopy>> = {
       title: 'Onboarding portal',
       description: 'A Microsoft 365 onboarding and offboarding portal for an IT services provider: one form, n8n workflows against the Graph API, eleven tenants.',
       eyebrow: 'IT services provider',
-      h1: 'One form to onboard a user across eleven Microsoft 365 tenants',
+      h1: 'Automated onboarding across eleven Microsoft 365 tenants',
       meta: 'AI & Automation Engineer · n8n · Microsoft Graph API · Microsoft 365',
       // shared element: the home card's screenshot morphs into this one. Example data, no client names.
       images: [
@@ -56,7 +56,7 @@ export const caseStudies: Record<CaseSlug, Record<Lang, CaseStudyCopy>> = {
       title: 'Portal de onboarding',
       description: 'Portal de onboarding y offboarding de Microsoft 365 para un proveedor de servicios de TI: un formulario, flujos de n8n sobre Graph API y once tenants.',
       eyebrow: 'Proveedor de servicios de TI',
-      h1: 'Un formulario para altas y bajas en once tenants de M365',
+      h1: 'Un portal que automatiza altas y bajas en once tenants de M365',
       meta: 'Ingeniera de IA y automatización · n8n · Microsoft Graph API · Microsoft 365',
       images: [
         { src: '/onboarding-portal-dark.webp', full: '/onboarding-portal-dark-2x.webp', className: 'case-img--dark', alt: 'Consola de administración del portal de onboarding, con datos de ejemplo', width: 1400, height: 875 },
