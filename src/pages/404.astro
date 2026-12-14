@@ -1,27 +1,52 @@
 ---
 export const prerender = true;
 import MainLayout from "../layouts/MainLayout.astro";
+
+const arrow = `<span class="arrow"><svg class="arrow-svg" viewBox="0 0 20 12" width="18" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line class="arrow-shaft" x1="2" y1="6" x2="17" y2="6" /><path class="arrow-head" d="M12 1.5 17 6l-5 4.5" /></svg></span>`;
 ---
 
 <MainLayout
-  title="404 — Evelyn R."
+  title="404 · Evelyn R."
   description="This page could not be found. Head back to Evelyn's portfolio home."
 >
   <section class="notfound">
     <picture class="notfound-avatar">
       <img
         src="/404-avatar.webp"
-        alt="Evelyn — 3D avatar working on a laptop"
+        alt="Evelyn, 3D avatar working on a laptop"
         width="400"
         height="600"
         loading="eager"
       />
     </picture>
-    <div class="notfound-text">
+    <!-- Vercel serves this one page for every missing URL, so it carries both languages -->
+    <div class="notfound-text" data-nf="en">
       <p class="notfound-code">404</p>
       <h1>This page took a wrong turn.</h1>
       <p class="notfound-sub">The link may be broken or the page has moved. Let's get you back to solid ground.</p>
-      <a href="/" class="hero-cta-primary">Back to home <span class="arrow"><svg class="arrow-svg" viewBox="0 0 20 12" width="18" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line class="arrow-shaft" x1="2" y1="6" x2="17" y2="6" /><path class="arrow-head" d="M12 1.5 17 6l-5 4.5" /></svg></span></a>
+      <a href="/" class="hero-cta-primary">Back to home <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="notfound-text" data-nf="es" lang="es" hidden>
+      <p class="notfound-code">404</p>
+      <h1>Esta página tomó un camino equivocado.</h1>
+      <p class="notfound-sub">Puede que el enlace esté roto o que la página se haya movido. Volvamos a terreno firme.</p>
+      <a href="/es/" class="hero-cta-primary">Volver al inicio <Fragment set:html={arrow} /></a>
     </div>
   </section>
+
+  <script is:inline>
+    // is:inline runs right here, before first paint, so there's no flash of English.
+    // Spanish when the missing URL is under /es, or the visitor chose Spanish (cookie),
+    // or, with no choice made, their device language is Spanish.
+    (() => {
+      const choice = document.cookie.match(/(?:^|; )lang=(en|es)/);
+      const es = /^\/es(\/|$)/.test(location.pathname)
+        || (choice ? choice[1] === 'es' : (navigator.language || '').toLowerCase().startsWith('es'));
+      if (!es) return;
+      document.documentElement.lang = 'es';
+      document.querySelector('[data-nf="en"]').hidden = true;
+      document.querySelector('[data-nf="es"]').hidden = false;
+      document.querySelector('.notfound-avatar img').alt = 'Evelyn, avatar 3D trabajando en una laptop';
+    })();
+  </script>
 </MainLayout>

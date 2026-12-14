@@ -96,6 +96,10 @@ section,
   view-transition-name: theme-toggle;
 }
 
+#lang-switch {
+  view-transition-name: lang-switch;
+}
+
 /* iPhone notch / Dynamic Island: with viewport-fit=cover the page runs edge to edge,
    so anything pinned to an edge adds the safe-area inset (0 on every other device) */
 :root {
@@ -261,7 +265,8 @@ a:hover .arrow-out .arrow-glyph--in {
 }
 
 /* ---- Theme toggle ---- */
-#theme-toggle {
+#theme-toggle,
+#lang-switch {
   position: fixed; /* stays pinned to the viewport corner while page scrolls */
   top: calc(20px + var(--safe-t));
   right: calc(20px + var(--safe-r));
@@ -280,16 +285,27 @@ a:hover .arrow-out .arrow-glyph--in {
   transition: border-color var(--dur-1) var(--ease-quick), transform var(--dur-1) var(--ease-quick);
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover,
+#lang-switch:hover {
   border-color: var(--border-strong);
 }
 
-#theme-toggle:active {
+#theme-toggle:active,
+#lang-switch:active {
   transform: scale(0.9);
   transition-duration: 60ms;
 }
 
 /* both icons stacked in the same cell: the sun turns out as the moon turns in */
+/* language switch: same circle as the theme toggle, one button-width (40px + 8px gap) to its left */
+#lang-switch {
+  right: calc(68px + var(--safe-r));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
 #theme-toggle svg {
   grid-area: 1 / 1;
   transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-quick);
@@ -524,7 +540,7 @@ section {
 /* below ~1200px the fixed toggle button sits over the container edge, so give the top bar room */
 @media (max-width: 1200px) {
   .hero-top {
-    padding-right: 56px;
+    padding-right: 104px; /* room for the language switch + theme toggle */
   }
 }
 
@@ -1445,7 +1461,8 @@ section {
 .cv-modal[hidden] { display: none; }
 
 /* hide theme toggle while modal open — the modal's X sits where it was */
-body.modal-open #theme-toggle {
+body.modal-open #theme-toggle,
+body.modal-open #lang-switch {
   display: none;
 }
 
