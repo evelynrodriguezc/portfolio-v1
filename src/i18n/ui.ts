@@ -171,7 +171,7 @@ const es: Record<keyof typeof en, string> = {
 
   'inter.1': 'No todos los proyectos empiezan de cero. La mayoría requiere entender, mejorar y mantener <span class="accent-word">sistemas existentes</span>.',
   'inter.1Short': 'Los proyectos reales evolucionan. Ahí es donde me gusta <span class="accent-word">construir</span>.',
-  'inter.2': 'El trabajo con clientes muestra lo que <span class="accent-word">llega a producción</span>. En los proyectos personales pruebo cosas nuevas.',
+  'inter.2': 'Los proyectos para clientes muestran lo que <span class="accent-word">llega a producción</span>. En los personales pruebo cosas nuevas.',
   'inter.2Short': 'En los proyectos personales <span class="accent-word">experimento</span>.',
 
   'link.caseStudy': 'Caso de estudio',
@@ -180,7 +180,7 @@ const es: Record<keyof typeof en, string> = {
   'link.live': 'Ver sitio',
   'link.read': 'Leer',
 
-  'work.section': 'trabajo con clientes',
+  'work.section': 'proyectos para clientes',
   'work.portal.agency': 'Proveedor de servicios de TI',
   'work.portal.title': 'Portal de onboarding de M365',
   'work.portal.desc': 'Un solo formulario da de alta o de baja a usuarios en once tenants de Microsoft 365.',
@@ -220,7 +220,7 @@ const es: Record<keyof typeof en, string> = {
   'about.degree': 'Ingeniería de Sistemas y Computación',
   'about.languages': 'Inglés C1 / Español nativo',
   'about.remote': 'Equipos remotos e internacionales',
-  'about.cv': 'Ver mi CV',
+  'about.cv': 'Ver mi hoja de vida',
   'about.cvFile': '/cv-es.pdf',
 
   'contact.section': 'contacto',
@@ -228,9 +228,9 @@ const es: Record<keyof typeof en, string> = {
   'contact.sub': 'Disponible para trabajo remoto, por contrato o de tiempo completo: frontend, WordPress, automatización de procesos y evaluación de IA.',
   'contact.backTop': 'Volver arriba',
 
-  'cv.title': 'CV',
+  'cv.title': 'Hoja de vida',
   'cv.download': 'Descargar',
-  'cv.pdfLabel': 'CV en PDF',
+  'cv.pdfLabel': 'Hoja de vida en PDF',
   'form.title': 'Enviar un mensaje',
   'form.name': 'Nombre',
   'form.email': 'Correo',
